@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poona Agro Cart</title>
+<link rel="icon" href="img/favicon.png">
+<meta name="claude:search" content="A bold product showcase website for a Pune frozen snack maker. A full-screen slider gives each product, from samosas to parathas, tikki and onion bhaji, its own colour, a giant background word and a floating food cutout that splits open to show the filling. Visitors customise size, spice and pack, browse a colourful menu of cards, and build a sample-box request.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, appetising, premium street-food brand
+   IDEA: each product is a poster: its own colour, its name set huge behind it, the food floating in front
+   PICTURE: real food cutouts that split open to show the inside
+   COLOUR and TYPE: per-product spice colours (saffron, chilli, methi green, ghee brown); Anton + DM Serif Display + Inter
+   LAYOUT: full-screen hero slider with a rail, a colour-card menu, then calm light sections */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#141110);--ink:light-dark(#1b1714,#f3eee8);--mute:light-dark(#62584f,#b9ada1);--leaf:#0f3d3a;--leaf2:light-dark(#f1e9dc,#221c18);--gold:#f2b53a;--chil:#d6452b;--card:light-dark(#fff,#1d1815);--line:light-dark(#e6dccb,#352c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}h2{font:400 clamp(34px,4.6vw,52px)/1 "DM Serif Display",serif;margin-bottom:12px}h3{font:800 21px/1.1 "Baloo 2",sans-serif}
+p{margin:0 0 12px;max-width:66ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;gap:8px}
+.btn.gold{background:var(--gold);color:#1b1407}.btn.line{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .3s}
+.nav.solid{background:rgba(20,14,10,.86);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px);max-width:none}
+.logo{display:flex;align-items:center;background:#fff;border-radius:14px;padding:5px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}.logo img{height:52px;width:auto;display:block}
+@media(max-width:600px){.logo img{height:40px}}
+.links{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto;font-size:14px;font-weight:500}
+.links a{text-decoration:none;opacity:.88;padding:8px 0}.links a:hover{opacity:1}
+@media(max-width:820px){.links{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Poona Agrocart home"><img src="img/logo.webp" alt="Poona Agrocart"></a>
+  <nav class="links" aria-label="Main"><a href="#top">Home</a><a href="#menu">The menu</a><a href="#story">Our story</a><a href="#custom">Custom</a><a href="#clients">Clients</a><a href="#oem">Private label</a><a href="#quality">Quality</a></nav>
+  <a class="btn gold" href="#sample" style="min-height:44px">Free sample box</a>
+</div></header>
+
+<style>
+.hero{--hb:#b8541c;--ha:#ffcf5a;position:relative;min-height:max(100svh,720px);background:var(--hb);color:#fff;overflow:hidden;transition:background-color .7s ease;padding:96px max(4vw,16px) 132px;display:flex;align-items:center;touch-action:pan-y;outline:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 52% 46%,rgba(255,255,255,.22),transparent 55%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.35),transparent 60%);pointer-events:none}
+.bigword{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);font:400 clamp(120px,22vw,340px)/.85 Anton,sans-serif;letter-spacing:.01em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.22);white-space:nowrap;pointer-events:none;user-select:none;transition:opacity .45s,transform .7s}
+.bigword.out{opacity:0;transform:translate(-46%,-50%)}
+.hin{position:relative;width:100%;max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(16px,2.5vw,40px);align-items:center}
+.copy{transition:opacity .4s,transform .5s}.copy.out{opacity:0;transform:translateY(14px)}
+.eyebrow{font-size:13px;font-weight:600;opacity:.85;margin-bottom:10px;display:flex;align-items:center;gap:10px}.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.copy h1{font:400 clamp(44px,5.2vw,76px)/.98 "DM Serif Display",serif;margin-bottom:10px}
+.punch{font:400 clamp(20px,2vw,28px)/1.05 Anton,sans-serif;letter-spacing:.02em;margin-bottom:14px;color:var(--ha)}
+.copy .desc{opacity:.92;max-width:40ch}
+.ing{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}.ing li{border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:600}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.ctas .btn.solid{background:#fff;color:#1b1407}
+.stagef{position:relative;aspect-ratio:1/1;max-height:70svh;width:100%;margin:0 auto}
+.plate{position:absolute;inset:4%;transition:transform .15s linear}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.mainimg,.plate .inside{filter:drop-shadow(0 38px 36px rgba(0,0,0,.45))}
+.plate .half{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.plate .l{clip-path:inset(0 50% 0 0)}.plate .r{clip-path:inset(0 0 0 50%)}
+.plate .inside{opacity:0;transform:scale(.55) rotate(-8deg);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.stagef.open .l{transform:translate(-34%,6%) rotate(-14deg);opacity:.55}.stagef.open .r{transform:translate(34%,6%) rotate(14deg);opacity:.55}
+.stagef.open .inside{opacity:1;transform:scale(1) rotate(0)}
+.stagef.open .inside.zoom{transform:scale(1.25)}
+.mainimg{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}.mainimg.out{transform:translateY(40px) scale(.82) rotate(-10deg);opacity:0}
+.fl{position:absolute;width:18%;aspect-ratio:1;transition:transform .2s linear}.fl img{width:100%;height:100%;object-fit:contain;animation:bob 6s ease-in-out infinite}
+.fl.b{filter:blur(5px);opacity:.9}.fl.c{filter:blur(2px)}
+.fl1{left:-6%;top:6%}.fl2{right:-4%;top:14%;width:14%}.fl3{left:2%;bottom:2%;width:22%}.fl4{right:2%;bottom:6%;width:12%}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+.tag{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);font-size:12px;opacity:.75;white-space:nowrap}
+.mix{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(14px);border-radius:24px;padding:20px;display:grid;gap:14px}
+.mix h3{font:400 22px Anton,sans-serif;letter-spacing:.03em}
+.mix .lbl{font-size:12px;font-weight:600;opacity:.8;margin-bottom:6px}
+.opt{display:flex;flex-wrap:wrap;gap:6px}.opt button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.opt button[aria-pressed=true]{background:#fff;color:#1b1407;border-color:#fff}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:18px;cursor:pointer}.qty output{font-weight:700;min-width:96px;text-align:center}
+.mix .add{width:100%;background:var(--ha);color:#1b1407}
+.mix .ok{font-size:13px;min-height:18px;margin:0}
+.rail{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px}
+.rail .arr{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:20px;cursor:pointer;flex:none}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px;max-width:min(640px,64vw);scrollbar-width:none}
+.thumbs button{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid transparent;background:rgba(255,255,255,.14);padding:4px;cursor:pointer;scroll-snap-align:center;transition:transform .3s}
+.thumbs button img{width:100%;height:100%;object-fit:contain}
+.thumbs button[aria-current=true]{border-color:#fff;transform:scale(1.12);background:rgba(255,255,255,.28)}
+.count{font:400 18px Anton,sans-serif;letter-spacing:.06em;min-width:64px}.drag{font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.75}
+@media(max-width:1080px){.hin{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.mix{grid-column:1/-1}}
+@media(max-width:700px){.hero{padding-top:84px;padding-bottom:120px}.hin{grid-template-columns:1fr}.stagef{order:-1;max-width:420px}.copy{text-align:left}.drag{display:none}.thumbs{max-width:60vw}.bigword{top:28%}}
+</style>
+<section class="hero" id="top" tabindex="-1" aria-roledescription="carousel" aria-label="Products">
+  <div class="bigword" id="bigword" aria-hidden="true">SAMOSA</div>
+  <div class="hin">
+    <div class="copy" id="copy" aria-live="polite">
+      <p class="eyebrow" id="hKick">Frozen samosa</p>
+      <h1 id="hName">Punjabi Samosa</h1>
+      <p class="punch" id="hPunch">Crisp outside. Spiced inside.</p>
+      <p class="desc" id="hDesc">Classic potato and pea filling in a flaky, crisp shell.</p>
+      <ul class="ing" id="hIng"></ul>
+      <div class="ctas"><button class="btn solid" type="button" id="look">Break it open</button><a class="btn line" href="#sample">Get a free sample</a></div>
+    </div>
+    <div class="stagef" id="stagef">
+      <div class="fl fl1 b"><img alt="" id="f1"></div><div class="fl fl2 c"><img alt="" id="f2"></div>
+      <div class="plate" id="plate">
+        <img class="inside" id="imgIn" alt="">
+        <div class="mainimg" id="mainimg" style="position:absolute;inset:0"><img class="half l" id="imgL" alt=""><img class="half r" id="imgR" alt="" aria-hidden="true"></div>
+      </div>
+      <div class="fl fl3 b"><img alt="" id="f3"></div><div class="fl fl4"><img alt="" id="f4"></div>
+      <p class="tag">Representative photos for preview</p>
+    </div>
+    <aside class="mix" aria-label="Make it yours">
+      <h3>Make it yours</h3>
+      <div><div class="lbl">Size</div><div class="opt" data-k="size"><button type="button">Mini</button><button type="button" aria-pressed="true">Regular</button><button type="button">Large</button></div></div>
+      <div><div class="lbl">Spice level</div><div class="opt" data-k="spice"><button type="button">Mild</button><button type="button" aria-pressed="true">Medium</button><button type="button">Hot</button></div></div>
+      <div><div class="lbl">Pack</div><div class="opt" data-k="pack"><button type="button" aria-pressed="true">Bulk carton</button><button type="button">Retail pouch</button><button type="button">Your brand</button></div></div>
+      <div><div class="lbl">Monthly need</div><div class="qty"><button type="button" id="qm" aria-label="Less">−</button><output id="qv">100 kg</output><button type="button" id="qp" aria-label="More">+</button></div></div>
+      <button class="btn add" type="button" id="addMix">Add to sample box</button>
+      <p class="ok" id="mixOk" aria-live="polite"></p>
+    </aside>
+  </div>
+  <div class="rail">
+    <button class="arr" type="button" id="prev" aria-label="Previous product">←</button>
+    <div class="thumbs" id="thumbs" role="tablist" aria-label="Choose a product"></div>
+    <button class="arr" type="button" id="next" aria-label="Next product">→</button>
+    <span class="count" id="count">01 / 09</span><span class="drag">DRAG TO EXPLORE</span>
+  </div>
+</section>
+
+<style>
+.menu{background:#f7f1e6;color:#1b1714}
+:root[data-theme=dark] .menu{background:#1a1512;color:#f3eee8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .menu{background:#1a1512;color:#f3eee8}}
+.menuhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.menuhead h2{font:400 clamp(64px,10vw,150px)/.82 Anton,sans-serif;margin:0;letter-spacing:-.01em}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap}.mtabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer;opacity:.7}
+.mtabs button[aria-pressed=true]{opacity:1;background:#1b1714;color:#fff;border-color:#1b1714}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.mcard{flex:none;width:min(330px,82vw);scroll-snap-align:start;border-radius:28px;padding:20px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:470px}
+.mcard .w{position:absolute;top:8px;left:-6px;font:400 112px/.85 Anton,sans-serif;opacity:.16;white-space:nowrap;pointer-events:none}
+.mcard img{width:100%;height:230px;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(0,0,0,.4));margin:18px 0 8px;transition:transform .5s}
+.mcard:hover img{transform:scale(1.06) rotate(-3deg)}
+.mcard .k{font-size:11px;font-weight:700;letter-spacing:.08em;opacity:.85}
+.mcard h3{font:400 30px/1 "DM Serif Display",serif;margin:4px 0 8px}
+.mcard p{font-size:14px;opacity:.9;margin:0 0 16px}
+.mcard .row{display:flex;gap:8px;margin-top:auto}
+.mcard .row button{min-height:44px;border-radius:999px;font:600 13px Inter,sans-serif;cursor:pointer;padding:0 16px}
+.mcard .see{flex:1;background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.mcard .addc{background:#fff;color:#1b1714;border:0}.mcard .addc[aria-pressed=true]{background:#1b1714;color:#fff}
+.marrs{display:flex;gap:8px}.marrs button{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font-size:18px;cursor:pointer}
+.credit{font-size:12px;opacity:.6;margin:8px 0 0}
+</style>
+<section class="band menu" id="menu"><div class="wrap">
+  <div class="menuhead"><h2>The menu</h2><div class="mtabs" id="mtabs" role="group" aria-label="Filter the menu"></div><div class="marrs"><button type="button" id="mprev" aria-label="Scroll left">←</button><button type="button" id="mnext" aria-label="Scroll right">→</button></div></div>
+  <div class="track" id="track"></div>
+  <p class="credit">Photos are representative images gathered from online food datasets for this internal preview. Replace them with PAC's own product photos before going public.</p>
+</div></section>
+
+<style>
+.story{background:#120d0a;color:#f3eee8;position:relative;overflow:hidden}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+.story .kick{font-size:13px;font-weight:600;color:var(--gold);display:flex;gap:10px;align-items:center;margin-bottom:12px}.story .kick::before{content:"";width:28px;height:2px;background:currentColor}
+.story h2{color:#fff}.story p{color:#d8cbbd}
+.story .big{font:400 clamp(72px,10vw,140px)/1 Anton,sans-serif;color:var(--gold);margin:22px 0 0}
+.story .bigsub{font:400 clamp(20px,2.2vw,28px)/1.1 Anton,sans-serif;letter-spacing:.04em;margin:4px 0 24px;color:#fff}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.facts3 div{border:1px solid #3a2c22;border-radius:18px;padding:16px}.facts3 b{display:block;font:400 26px Anton,sans-serif;color:#fff;letter-spacing:.02em}.facts3 span{font-size:13px;color:#b9ada1}
+.collage{position:relative;aspect-ratio:1/1}
+.collage img{position:absolute;object-fit:contain;filter:drop-shadow(0 24px 24px rgba(0,0,0,.55))}
+.collage .c1{width:62%;left:19%;top:16%}.collage .c2{width:40%;left:0;top:0;transform:rotate(-10deg)}.collage .c3{width:38%;right:0;top:4%;transform:rotate(8deg)}.collage .c4{width:40%;left:2%;bottom:0}.collage .c5{width:40%;right:0;bottom:4%;transform:rotate(-6deg)}
+.collage .badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:22px;padding:12px 18px;box-shadow:0 20px 40px rgba(0,0,0,.5)}.collage .badge img{position:static;width:min(200px,34vw);filter:none}
+@media(max-width:820px){.story .wrap{grid-template-columns:1fr}.collage{max-width:460px;margin:0 auto;width:100%}.facts3{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:480px){.facts3{grid-template-columns:1fr}}
+</style>
+<section class="band story" id="story"><div class="wrap">
+  <div>
+    <p class="kick">Our story</p>
+    <h2>From the farm basket to the freezer</h2>
+    <p>Poona Agrocart began close to the farm, moving fresh produce from growers to the city. Working with kitchens every day showed us what they really needed: Indian snacks and breads that taste homemade, arrive on time and come out the same every single batch.</p>
+    <p>So we built a kitchen at factory scale. Today we make frozen samosas, parathas, tikkis and bhajis for caterers, restaurants, cloud kitchens and brands, and we develop new products whenever a customer needs something we don't make yet.</p>
+    <p class="big">15,000</p>
+    <p class="bigsub">square feet of production in the heart of Pune</p>
+    <div class="facts3">
+      <div><b>One roof</b><span>Mixing, shaping, blast freezing, packing and cold storage</span></div>
+      <div><b>Your spec</b><span>Size, filling, spice level and pack made to order</span></div>
+      <div><b>Any volume</b><span>From trial batches to regular monthly supply</span></div>
+    </div>
+  </div>
+  <div class="collage" aria-hidden="true">
+    <img class="c2" src="img/mini.webp" alt=""><img class="c3" src="img/bhaji2.webp" alt=""><img class="c1" src="img/malabar.webp" alt=""><img class="c4" src="img/tikki2.webp" alt=""><img class="c5" src="img/punjabi.webp" alt="">
+    <div class="badge"><img src="img/logo.webp" alt=""></div>
+  </div>
+</div></section>
+
+<style>
+.custom{background:#f2b53a;color:#1b1407}
+.custom .lede{color:#4a3510}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:26px}
+.ctile{background:#fff7e3;border-radius:22px;padding:20px;border:2px solid #1b1407}
+.ctile b{display:block;font:400 26px/1 Anton,sans-serif;letter-spacing:.02em;margin-bottom:8px}
+.ctile span{font-size:14px;color:#4a3510}
+.ctile.any{background:#1b1407;color:#fff}.ctile.any span{color:#e9d8b8}
+.vol{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600}
+.custom .btn.dark{background:#1b1407;color:#fff}
+</style>
+<section class="band custom" id="custom"><div class="wrap">
+  <h2>Beyond the menu: we make it for you</h2>
+  <p class="lede">Need something that isn't on our list? Share the product, the recipe or a sample. If the volume works, we develop it, run a trial batch for your approval and produce it on our line.</p>
+  <div class="cgrid">
+    <div class="ctile"><b>Sabudana specials</b><span>Sabudana vada and other fasting-friendly snacks, made frozen and ready to fry.</span></div>
+    <div class="ctile"><b>Indian sweets</b><span>Traditional sweets produced to your recipe and pack size.</span></div>
+    <div class="ctile"><b>Regional snacks</b><span>Vadas, rolls, cutlets and local favourites for your market.</span></div>
+    <div class="ctile any"><b>Anything, at volume</b><span>Tell us what you need and how much. Custom products are taken on based on volume.</span></div>
+  </div>
+  <div class="vol"><a class="btn dark" href="#sample">Ask about a custom product</a><span>Trial batch first, then regular supply.</span></div>
+</div></section>
+
+<style>
+.clients{background:var(--bg);text-align:center}
+.clients .lede{margin-left:auto;margin-right:auto}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mrow{display:flex;gap:16px;width:max-content;animation:slide 26s linear infinite}
+.marq:hover .mrow{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.client{flex:none;display:flex;align-items:center;justify-content:center;min-width:240px;height:110px;padding:0 28px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);font:400 30px/1 "DM Serif Display",serif;color:var(--ink);white-space:nowrap}
+.client.local{font:600 16px Inter,sans-serif;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.mrow{flex-wrap:wrap;width:auto;justify-content:center}.mrow .dup{display:none}}
+</style>
+<section class="band clients" id="clients"><div class="wrap">
+  <h2>Kitchens that already trust us</h2>
+  <p class="lede">We supply well-known food businesses and many local brands across Pune and beyond.</p>
+  <div class="marq"><div class="mrow">
+    <div class="client">Taj Foods</div><div class="client">Baramati Agro</div><div class="client">Monsoon Kitchen</div><div class="client local">and many local brands</div>
+    <div class="client dup" aria-hidden="true">Taj Foods</div><div class="client dup" aria-hidden="true">Baramati Agro</div><div class="client dup" aria-hidden="true">Monsoon Kitchen</div><div class="client local dup" aria-hidden="true">and many local brands</div>
+  </div></div>
+</div></section>
+
+<style>
+.serve{background:var(--leaf2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.seg{background:var(--card);border-radius:18px;padding:22px;border-top:6px solid var(--gold)}
+.seg p{color:var(--mute);font-size:15px;margin:8px 0 0}
+</style>
+<section class="band serve" id="serve"><div class="wrap">
+  <h2>Built for kitchens that cook at volume</h2>
+  <p class="lede">We supply businesses, not single households. If you serve samosas or parathas every week, we can take the prep off your team.</p>
+  <div class="cards">
+    <div class="seg"><h3>Caterers and banquet halls</h3><p>Stock up before wedding season. Fry hundreds of identical samosas in minutes, with no extra hands at peak.</p></div>
+    <div class="seg"><h3>Corporate and institutional canteens</h3><p>Fixed menus, predictable cost per plate, clean labelled packs that pass hygiene audits.</p></div>
+    <div class="seg"><h3>Cloud kitchens and QSR</h3><p>The same taste across every outlet, portion-controlled, faster ticket times.</p></div>
+    <div class="seg"><h3>Hotels, cafes and highway restaurants</h3><p>Breakfast parathas and tea-time snacks without a skilled paratha cook on every shift.</p></div>
+    <div class="seg"><h3>Distributors and stockists</h3><p>Add a local Pune-made range to your frozen portfolio, in carton packs.</p></div>
+    <div class="seg"><h3>Export buyers</h3><p>Indian vegetarian snacks for ethnic retail and foodservice abroad. Ask us about export packs.</p></div>
+  </div>
+</div></section>
+
+<style>
+.oem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pack{width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.ticks{list-style:none;padding:0;margin:0 0 22px}.ticks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:3px solid var(--chil);border-bottom:3px solid var(--chil);transform:rotate(-45deg)}
+@media(max-width:760px){.oem .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band oem" id="oem"><div class="wrap">
+  <img class="pack" src="img/stuffed.webp" alt="Stuffed parathas, representative photo">
+  <div>
+    <h2>Private label and OEM manufacturing</h2>
+    <p class="lede">Launch your own frozen snack line without building a factory. We make it, freeze it and pack it under your brand.</p>
+    <ul class="ticks"><li>Your recipe, or we develop one with you</li><li>Trial batch for approval before production</li><li>Your pack design, sizes and labelling</li><li>Batch coding and traceability on every carton</li><li>Scales from trial runs to regular monthly volumes</li></ul>
+    <a class="btn gold" href="#sample">Talk to us about private label</a>
+  </div>
+</div></section>
+
+<style>
+.how{background:#1d1510;color:#fff}.how .lede{color:#d9c9b8}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:rgba(255,255,255,.07);border-radius:18px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#1b1407;font:800 20px "Baloo 2",sans-serif;margin-bottom:12px}
+.steps p{font-size:15px;opacity:.9;margin:6px 0 0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="how"><div class="wrap">
+  <h2>From sample to steady supply</h2>
+  <p class="lede">No long contracts to start. Taste first, then decide.</p>
+  <ol class="steps">
+    <li><h3>Free sample box</h3><p>Pick 4 to 6 products. We deliver them frozen with a cooking guide.</p></li>
+    <li><h3>Tasting</h3><p>Your chef cooks them, or we cook them with you. We fine-tune size and spice.</p></li>
+    <li><h3>Trial order</h3><p>A small first order at 5% off, so you can test it on real service.</p></li>
+    <li><h3>Weekly supply</h3><p>A fixed delivery day, volume pricing, and one named contact person.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.q .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.chain{list-style:none;padding:0;margin:0;border-left:3px solid var(--gold)}
+.chain li{padding:0 0 18px 22px;position:relative}.chain li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--leaf)}
+.chain b{display:block;font-family:"Baloo 2",sans-serif;font-size:19px}.chain span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.q .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band q" id="quality"><div class="wrap">
+  <div>
+    <h2>Quality you can check</h2>
+    <p class="lede">Frozen food is only as good as its cold chain. Ours stays cold from our freezer to your kitchen.</p>
+    <p>Our 15,000 sq ft plant in Pune runs dough making, filling, shaping, blast freezing and packing under one roof, with cold storage on site. You are welcome to visit before you order.</p>
+    <p>Our licence details and product spec sheets come with every quote.</p>
+  </div>
+  <ol class="chain">
+    <li><b>Ingredients checked</b><span>Flour, potatoes, vegetables and spices inspected on arrival</span></li>
+    <li><b>Made in batches</b><span>Weighed fillings and pressed shapes for consistent size</span></li>
+    <li><b>Blast frozen</b><span>Locks in texture and taste fast</span></li>
+    <li><b>Packed and coded</b><span>Batch number and dates on every pack and carton</span></li>
+    <li><b>Stored at -18°C</b><span>On-site cold storage until dispatch</span></li>
+    <li><b>Cold delivery</b><span>Checked for temperature on arrival at your kitchen</span></li>
+  </ol>
+</div></section>
+
+<style>
+.form-band{background:var(--leaf2)}
+form{max-width:640px;display:grid;gap:16px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:100px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.out{background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.err{color:var(--chil);font-weight:600;font-size:14px}
+</style>
+<section class="band form-band" id="sample"><div class="wrap">
+  <h2>Request your free sample box</h2>
+  <p class="lede">Tell us about your kitchen. We will reply within one working day to fix a delivery slot.</p>
+  <form id="f" novalidate>
+    <label class="f">Your name<input id="nm" autocomplete="name" required></label>
+    <label class="f">Business name<input id="biz" autocomplete="organization" required></label>
+    <label class="f">Type of business<select id="seg"><option>Caterer or banquet hall</option><option>Corporate or institutional canteen</option><option>Cloud kitchen or QSR</option><option>Hotel, cafe or restaurant</option><option>Distributor or stockist</option><option>Private label or brand</option><option>Export buyer</option></select></label>
+    <label class="f">City and area<input id="city" placeholder="e.g. Kharadi, Pune"></label>
+    <label class="f">Phone or WhatsApp<input id="ph" type="tel" autocomplete="tel" required></label>
+    <label class="f">Expected monthly volume<select id="vol"><option>Under 200 kg</option><option>200 to 500 kg</option><option>500 kg to 2 tonnes</option><option>Over 2 tonnes</option><option>Not sure yet</option></select></label>
+    <div><div style="font-weight:600;font-size:15px;margin-bottom:6px">Products for your box</div><div class="chips" id="picked"><span>None added yet. Add products from the slider or the menu.</span></div></div>
+    <label class="f">Anything else (spec, spice level, current supplier)<textarea id="note"></textarea></label>
+    <p class="err" id="err" hidden></p>
+    <div class="row"><button class="btn gold" type="submit">Prepare my request</button></div>
+    <div id="done" hidden>
+      <div class="out" id="msg"></div>
+      <div class="row" style="margin-top:12px"><a class="btn gold" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn line" type="button" id="cp">Copy message</button></div>
+      <p style="font-size:14px;color:var(--mute);margin-top:10px" id="cpst"></p>
+    </div>
+  </form>
+</div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+details p{color:var(--mute);margin-top:10px}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2>Common questions</h2>
+  <details><summary>Do you sell to households?</summary><p>We focus on business orders: caterers, canteens, restaurants, distributors and brands.</p></details>
+  <details><summary>What is the minimum order?</summary><p>It depends on the product and whether it is a standard or custom item. Share your monthly volume in the form and we will quote the right starting order.</p></details>
+  <details><summary>How should the products be stored and cooked?</summary><p>Keep frozen at -18°C or colder and cook straight from frozen; do not thaw or refreeze. Each pack and the cooking guide give fry, air-fry or tawa times.</p></details>
+  <details><summary>What is the shelf life?</summary><p>Shelf life varies by product and is printed on every pack. We share it on the spec sheet with your quote.</p></details>
+  <details><summary>Can you make our own recipe or brand?</summary><p>Yes. We make a trial batch for approval, then produce under your brand. See private label above.</p></details>
+  <details><summary>Which areas do you deliver to?</summary><p>Pune and the Pune-Mumbai belt by cold vehicle. Other cities through distributors; tell us your location.</p></details>
+</div></section>
+
+<style>
+footer{background:#120d0a;color:#d8e6e1;padding:40px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer b{display:block;color:#fff;font:700 18px "Baloo 2",sans-serif;margin-bottom:6px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.legal{max-width:1240px;margin:28px auto 0;border-top:1px solid #3a2c22;padding-top:16px;font-size:13px;opacity:.8}
+</style>
+<footer><div class="wrap">
+  <div><span style="display:inline-block;background:#fff;border-radius:14px;padding:8px 14px;margin-bottom:12px"><img src="img/logo.webp" alt="Poona Agrocart" style="height:56px;display:block"></span><br>Frozen vegetarian snacks and breads<br>Wagholi, Pune, Maharashtra, India</div>
+  <div><b>Contact</b><span id="phoneTxt"></span><br><span id="mailTxt"></span></div>
+  <div><b>Explore</b><a href="#menu">The menu</a><br><a href="#oem">Private label</a><br><a href="#sample">Free sample box</a></div>
+</div>
+<div class="legal">© <span id="yr"></span> Poonaagrocart LLP.</div>
+</footer>
+<script>
+{
+const CONFIG={whatsapp:"",phone:"",email:""}; // add the business WhatsApp (digits only, with 91), phone and email
+const P=[
+ {id:"punjabi",n:"Punjabi Samosa",c:"Samosas",k:"Frozen samosa",w:"SAMOSA",bg:"#b8541c",ac:"#ffd166",img:"punjabi",inn:"punjabi_in",fl:"punjabi_in",p:"Crisp outside. Spiced inside.",d:"Classic potato and pea filling in a flaky, crisp shell. Fry straight from frozen.",ing:["Potato","Green peas","Whole spices"],i:"spiced potato and green peas"},
+ {id:"mini",n:"Mini Samosa",c:"Samosas",k:"Frozen samosa",w:"MINI",bg:"#c98516",ac:"#fff1b8",img:"mini",inn:"punjabi_in",fl:"punjabi_in",p:"Bite-size. Party-ready.",d:"The same potato and pea masala, made small for events, canteens and platters.",ing:["Potato","Peas","Bite-size"],i:"potato and pea masala"},
+ {id:"cocktail",n:"Cocktail Samosa",c:"Samosas",k:"Frozen samosa",w:"COCKTAIL",bg:"#9c2f22",ac:"#ffb3a1",img:"cocktail",inn:"punjabi_in",fl:"punjabi_in",p:"Thin shell. Big crunch.",d:"Small, crisp and quick to fry. Made for buffets and starters.",ing:["Thin pastry","Potato","Peas"],i:"potato and pea filling"},
+ {id:"malabar",n:"Malabar Paratha",c:"Parathas",k:"Frozen paratha",w:"MALABAR",bg:"#7a4a24",ac:"#ffd9a0",img:"malabar",inn:"malabar",zoom:1,fl:"stuffed",p:"Soft layers that pull apart.",d:"Flaky layered paratha. Tawa-ready in about two minutes.",ing:["Layered","Tawa-ready","Soft"],i:"thin flaky layers"},
+ {id:"lachcha",n:"Lachcha Paratha",c:"Parathas",k:"Frozen paratha",w:"LACHCHA",bg:"#5e3a22",ac:"#f5c98a",img:"lachcha",inn:"lachcha",zoom:1,fl:"malabar",p:"Coiled. Ringed. Crisp.",d:"Crisp, ringed layers for North Indian menus.",ing:["Ringed layers","Crisp","Wheat"],i:"coiled, ringed layers"},
+ {id:"methi",n:"Methi Paratha",c:"Parathas",k:"Frozen paratha",w:"METHI",bg:"#3e6a2c",ac:"#d8f0a0",img:"methi",inn:"methi",zoom:1,fl:"stuffed",p:"Fenugreek in every layer.",d:"Wheat paratha with fenugreek leaves. A breakfast favourite.",ing:["Fenugreek","Wheat","Spices"],i:"wheat layers with fenugreek"},
+ {id:"stuffed",n:"Stuffed Paratha",c:"Parathas",k:"Frozen paratha",w:"ALOO",bg:"#a0661c",ac:"#ffe0a3",img:"stuffed_hq",inn:"stuffed",fl:"stuffed",p:"Filled edge to edge.",d:"Aloo and other fillings between two thin wheat layers, made to your spec.",ing:["Aloo filling","Wheat","Custom"],i:"spiced aloo filling"},
+ {id:"tikki",n:"Aloo Tikki",c:"Snacks",k:"Frozen snack",w:"TIKKI",bg:"#6e3518",ac:"#ffc58a",img:"tikki2",inn:"tikki",fl:"tikki",p:"Golden crust. Soft centre.",d:"Spiced potato patties for chaat, burgers and snack plates.",ing:["Potato","Peas","Spices"],i:"soft spiced potato"},
+ {id:"bhaji",n:"Onion Bhaji",c:"Snacks",k:"Frozen snack",w:"BHAJI",bg:"#a8441a",ac:"#ffd08a",img:"bhaji2",inn:"bhaji",zoom:1,fl:"bhaji",p:"Crunchy onion, every bite.",d:"Crisp onion fritters, ready to fry from frozen.",ing:["Onion","Batter","Green chilli"],i:"sliced onion in crunchy batter"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const src=k=>`img/${k}.webp`;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sel=new Map(); // id -> options
+let cur=0,open=false,busy=false;
+const opts={size:"Regular",spice:"Medium",pack:"Bulk carton",qty:100};
+
+// nav goes solid after the hero
+const nav=$("nav");const onScroll=()=>nav.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+// hero
+const hero=$("top"),stagef=$("stagef"),thumbs=$("thumbs");
+thumbs.innerHTML=P.map((p,i)=>`<button type="button" role="tab" data-i="${i}" aria-label="${esc(p.n)}"><img src="${src("t_"+p.img)}" alt=""></button>`).join("");
+P.forEach(p=>{const im=new Image();im.src=src(p.img)});
+function fill(i){
+  const p=P[i];
+  hero.style.setProperty("--hb",p.bg);hero.style.setProperty("--ha",p.ac);
+  $("bigword").textContent=p.w;$("hKick").textContent=p.k;$("hName").textContent=p.n;$("hPunch").textContent=p.p;$("hDesc").textContent=p.d;
+  $("hIng").innerHTML=p.ing.map(x=>`<li>${esc(x)}</li>`).join("");
+  $("imgL").src=$("imgR").src=src(p.img);$("imgL").alt=p.n+", representative photo";
+  $("imgIn").src=src(p.inn);$("imgIn").alt=p.n+" inside: "+p.i;$("imgIn").classList.toggle("zoom",!!p.zoom);
+  ["f1","f2","f3","f4"].forEach(f=>$(f).src=src(p.fl));
+  $("look").textContent=p.zoom?"Look closer":"Break it open";
+  $("count").textContent=String(i+1).padStart(2,"0")+" / "+String(P.length).padStart(2,"0");
+  for(const b of thumbs.children)b.setAttribute("aria-current",b.dataset.i==i);
+  const t=thumbs.children[i];thumbs.scrollTo({left:t.offsetLeft-thumbs.clientWidth/2+t.clientWidth/2,behavior:reduce?"auto":"smooth"});
+  syncMix();
+}
+function go(i){
+  i=(i+P.length)%P.length;if(i===cur&&!busy){setOpen(false);return}
+  if(busy)return;busy=true;setOpen(false);
+  const out=[$("mainimg"),$("copy"),$("bigword")];
+  if(reduce){cur=i;fill(i);busy=false;return}
+  out.forEach(e=>e.classList.add("out"));
+  setTimeout(()=>{cur=i;fill(i);requestAnimationFrame(()=>out.forEach(e=>e.classList.remove("out")));busy=false},380);
+}
+function setOpen(o){open=o;stagef.classList.toggle("open",o);$("look").textContent=o?"Put it back":(P[cur].zoom?"Look closer":"Break it open")}
+$("look").addEventListener("click",()=>setOpen(!open));
+stagef.addEventListener("click",()=>{if(Date.now()-lastSwipe>400)setOpen(!open)});
+$("prev").addEventListener("click",()=>go(cur-1));$("next").addEventListener("click",()=>go(cur+1));
+thumbs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;const r=hero.getBoundingClientRect();if(r.bottom<100)return;
+  if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
+// drag / swipe across the hero changes product
+let sx=null,sy=0,lastSwipe=0;
+hero.addEventListener("dragstart",e=>e.preventDefault());
+hero.addEventListener("pointerdown",e=>{if(e.target.closest("button,a,.mix"))return;sx=e.clientX;sy=e.clientY});
+hero.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){lastSwipe=Date.now();go(cur+(dx<0?1:-1))}});
+// gentle parallax
+if(!reduce&&matchMedia("(pointer:fine)").matches){
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    $("plate").style.transform=`translate(${x*-14}px,${y*-10}px) rotate(${x*-3}deg)`;
+    document.querySelectorAll(".fl").forEach((f,j)=>{const k=(j%2?1:-1)*(18+j*8);f.style.transform=`translate(${x*k}px,${y*k}px)`})});
+}
+
+// make it yours
+document.querySelectorAll(".mix .opt").forEach(s=>s.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;for(const x of s.children)x.setAttribute("aria-pressed",x===b);opts[s.dataset.k]=b.textContent}));
+const qv=$("qv");const setQ=v=>{opts.qty=Math.max(25,Math.min(5000,v));qv.textContent=opts.qty>=1000?(opts.qty/1000)+" t":opts.qty+" kg"};
+$("qm").addEventListener("click",()=>setQ(opts.qty-(opts.qty>500?250:25)));$("qp").addEventListener("click",()=>setQ(opts.qty+(opts.qty>=500?250:25)));
+function syncMix(){const p=P[cur];$("addMix").textContent=sel.has(p.id)?"Update in sample box":"Add to sample box";$("mixOk").textContent=""}
+$("addMix").addEventListener("click",()=>{const p=P[cur];sel.set(p.id,{...opts});$("mixOk").textContent=`${p.n} added: ${opts.size}, ${opts.spice}, ${opts.pack}, ${qv.textContent}/month.`;$("addMix").textContent="Update in sample box";drawPicked();drawMenu()});
+
+// menu
+let cat="All";
+$("mtabs").innerHTML=["All","Samosas","Parathas","Snacks"].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
+$("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of $("mtabs").children)x.setAttribute("aria-pressed",x===b);drawMenu();$("track").scrollTo({left:0})});
+function drawMenu(){
+  $("track").innerHTML=P.map((p,i)=>({p,i})).filter(o=>cat==="All"||o.p.c===cat).map(({p,i})=>`<article class="mcard" style="background:${p.bg}"><span class="w" aria-hidden="true">${esc(p.w)}</span><img src="${src(p.img)}" alt="${esc(p.n)}, representative photo" loading="lazy"><span class="k">${esc(p.k.toUpperCase())}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="row"><button type="button" class="see" data-see="${i}">Look inside</button><button type="button" class="addc" data-add="${p.id}" aria-pressed="${sel.has(p.id)}">${sel.has(p.id)?"Added":"Add +"}</button></div></article>`).join("");
+}
+$("track").addEventListener("click",e=>{
+  const s=e.target.closest("[data-see]");if(s){go(+s.dataset.see);hero.scrollIntoView();setTimeout(()=>setOpen(true),reduce?0:700);return}
+  const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;sel.has(id)?sel.delete(id):sel.set(id,null);drawMenu();drawPicked();syncMix()}});
+const step=()=>Math.min($("track").clientWidth*.8,700);
+$("mprev").addEventListener("click",()=>$("track").scrollBy({left:-step(),behavior:"smooth"}));$("mnext").addEventListener("click",()=>$("track").scrollBy({left:step(),behavior:"smooth"}));
+drawMenu();
+
+// sample request form
+const picked=$("picked");
+const line=(id,o)=>{const p=P.find(x=>x.id===id);return o?`${p.n} (${o.size}, ${o.spice}, ${o.pack}, ${o.qty} kg/month)`:p.n};
+function drawPicked(){picked.innerHTML=sel.size?[...sel].map(([id,o])=>`<span>${esc(line(id,o))}</span>`).join(""):"<span>None added yet. Add products from the slider or the menu.</span>"}
+drawPicked();
+$("phoneTxt").textContent=CONFIG.phone||"Phone: use the form below";$("mailTxt").textContent=CONFIG.email||"";$("yr").textContent=new Date().getFullYear();
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();const v=k=>$(k).value.trim();
+  if(!v("nm")||!v("biz")||!v("ph")){$("err").textContent="Please add your name, business name and phone number.";$("err").hidden=false;return}
+  $("err").hidden=true;
+  const items=sel.size?[...sel].map(([id,o])=>"- "+line(id,o)).join("\n"):"Please suggest";
+  const msg=`Sample box request - Poona Agro Cart\nName: ${v("nm")}\nBusiness: ${v("biz")} (${v("seg")})\nLocation: ${v("city")||"-"}\nPhone: ${v("ph")}\nMonthly volume: ${v("vol")}\nProducts:\n${items}\nNotes: ${v("note")||"-"}`;
+  $("msg").textContent=msg;$("done").hidden=false;const wa=$("wa");
+  if(CONFIG.whatsapp){wa.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);wa.hidden=false}else{wa.hidden=true;$("cpst").textContent="Copy this message and send it to our sales team."}
+  $("done").scrollIntoView({block:"nearest"});
+});
+$("cp").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").textContent);$("cpst").textContent="Copied."}catch(err){$("cpst").textContent="Copy did not work here. Select the text above and copy it."}});
+fill(0);
+}
+</script>
+</body>
+</html>
