@@ -7,7 +7,7 @@
 <link rel="icon" href="img/favicon.png">
 <meta name="claude:search" content="A bold product showcase website for a Pune frozen snack maker. A full-screen slider gives each product, from samosas to parathas, tikki and onion bhaji, its own colour, a giant background word and a floating food cutout that splits open to show the filling. Visitors customise size, spice and pack, browse a colourful menu of cards, and build a sample-box request.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arima:wght@400;600;700&family=Hind+Madurai:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Baloo+2:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, appetising, premium street-food brand
    IDEA: each product is a poster: its own colour, its name set huge behind it, the food floating in front
@@ -53,21 +53,239 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .drawer .btn{margin-top:22px;align-self:flex-start}
 .drawer .wa{margin-top:12px;font-size:14px;opacity:.8}
 .nav .cta{min-height:44px;flex:none}
-@media(max-width:1260px){.links{display:none}.burger{display:inline-flex}.nav .cta{margin-left:0}}
+@media(max-width:1380px){.links{display:none}.burger{display:inline-flex}.nav .cta{margin-left:0}}
 @media(max-width:600px){.logo img{height:40px}.nav .cta{display:none}}
 </style>
 <header class="nav" id="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Poona Agrocart home"><img src="img/logo.webp" alt="Poona Agrocart"></a>
-  <nav class="links" aria-label="Main"><a href="#top" data-s="top">Home</a><a href="#menu" data-s="menu">The menu</a><a href="#story" data-s="story">Our story</a><a href="#custom" data-s="custom">Custom</a><a href="#clients" data-s="clients">Clients</a><a href="#serve" data-s="serve">Who we serve</a><a href="#oem" data-s="oem">Private label</a><a href="#how" data-s="how">How it works</a><a href="#quality" data-s="quality">Quality</a><a href="#faq" data-s="faq">FAQ</a></nav>
+  <a class="logo" href="#kitchen" aria-label="Poona Agrocart home"><img src="img/logo.webp" alt="Poona Agrocart"></a>
+  <nav class="links" aria-label="Main"><a href="#kitchen" data-s="kitchen">Raju's kitchen</a><a href="#top" data-s="top">Our range</a><a href="#menu" data-s="menu">The menu</a><a href="#story" data-s="story">Our story</a><a href="#custom" data-s="custom">Custom</a><a href="#clients" data-s="clients">Clients</a><a href="#serve" data-s="serve">Who we serve</a><a href="#oem" data-s="oem">Private label</a><a href="#how" data-s="how">How it works</a><a href="#quality" data-s="quality">Quality</a><a href="#faq" data-s="faq">FAQ</a></nav>
   <a class="btn gold cta" href="#sample">Free sample box</a>
   <button class="burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
 </div></header>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
-  <div class="top"><a class="logo" href="#top"><img src="img/logo.webp" alt="Poona Agrocart"></a><button class="x" type="button" id="closeMenu" aria-label="Close menu">✕</button></div>
-  <nav aria-label="Sections"><a href="#top" data-s="top"><small>01</small>Home</a><a href="#menu" data-s="menu"><small>02</small>The menu</a><a href="#story" data-s="story"><small>03</small>Our story</a><a href="#custom" data-s="custom"><small>04</small>Custom</a><a href="#clients" data-s="clients"><small>05</small>Clients</a><a href="#serve" data-s="serve"><small>06</small>Who we serve</a><a href="#oem" data-s="oem"><small>07</small>Private label</a><a href="#how" data-s="how"><small>08</small>How it works</a><a href="#quality" data-s="quality"><small>09</small>Quality</a><a href="#faq" data-s="faq"><small>10</small>FAQ</a><a href="#sample" data-s="sample"><small>11</small>Free sample</a></nav>
+  <div class="top"><a class="logo" href="#kitchen"><img src="img/logo.webp" alt="Poona Agrocart"></a><button class="x" type="button" id="closeMenu" aria-label="Close menu">✕</button></div>
+  <nav aria-label="Sections"><a href="#kitchen" data-s="kitchen"><small>01</small>Raju's kitchen</a><a href="#top" data-s="top"><small>02</small>Our range</a><a href="#menu" data-s="menu"><small>03</small>The menu</a><a href="#story" data-s="story"><small>04</small>Our story</a><a href="#custom" data-s="custom"><small>05</small>Custom</a><a href="#clients" data-s="clients"><small>06</small>Clients</a><a href="#serve" data-s="serve"><small>07</small>Who we serve</a><a href="#oem" data-s="oem"><small>08</small>Private label</a><a href="#how" data-s="how"><small>09</small>How it works</a><a href="#quality" data-s="quality"><small>10</small>Quality</a><a href="#faq" data-s="faq"><small>11</small>FAQ</a><a href="#sample" data-s="sample"><small>12</small>Free sample</a></nav>
   <a class="btn gold" href="#sample">Request a free sample box</a>
   <p class="wa">WhatsApp: +91 85001 29974</p>
 </div>
+
+<style>
+.kit{position:relative;min-height:max(100svh,700px);display:flex;align-items:center;background:#5a0f0f;color:#fff;padding:96px max(4vw,16px) 40px;overflow:hidden}
+.kit::before{content:"";position:absolute;inset:0;background:var(--kolam-bg),radial-gradient(ellipse at 38% 30%,rgba(255,190,110,.22),transparent 60%);pointer-events:none}
+.kin{position:relative;width:100%;max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.scenebox{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:5px solid #c9973a;outline:2px solid #f4d27a;outline-offset:-11px}
+#scene{display:block;width:100%;height:auto}
+.bubble{position:absolute;left:56%;top:7%;max-width:min(320px,42%);background:#f6ebd2;color:#2a1a12;border:2px solid #c9973a;border-radius:22px;padding:14px 18px;font:600 clamp(14px,1.5vw,17px)/1.35 Inter,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.35);transform-origin:0 100%;transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s}
+.bubble::after{content:"";position:absolute;left:-12px;bottom:22px;border:12px solid transparent;border-right-color:#c9973a;border-left:0}
+.bubble.hide{transform:scale(.6);opacity:0}
+.bubble b{color:#8e1b1b}
+.panel{background:rgba(30,6,6,.45);border:2px solid rgba(201,151,58,.7);border-radius:26px;padding:clamp(18px,2.4vw,28px);backdrop-filter:blur(10px);min-height:420px;display:flex;flex-direction:column}
+.panel .step{font-size:12px;font-weight:700;letter-spacing:.08em;color:#f4d27a;margin:0 0 6px}
+.panel h2{font:700 clamp(28px,3vw,40px)/1.05 Arima,serif;color:#f6ebd2;margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.pgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px;border-radius:18px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font:600 13px/1.2 Inter,sans-serif;cursor:pointer;min-height:44px;transition:transform .2s,background .2s}
+.pgrid button:hover{transform:translateY(-3px);background:rgba(255,255,255,.12)}
+.pgrid img{width:72px;height:60px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.pgrid .cust{border-style:dashed}.pgrid .cust span.ic{font:700 34px/60px Arima,sans-serif;color:#f4d27a;height:60px}
+.choice{display:grid;gap:12px}
+.choice button{text-align:left;padding:16px 18px;border-radius:20px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;min-height:44px}
+.choice button b{display:block;font:700 22px Arima,sans-serif;margin-bottom:4px}.choice button span{font-size:14px;opacity:.8}
+.choice button:hover{background:rgba(255,255,255,.12)}
+.fld{margin-bottom:14px}.fld .lb{font-size:12px;font-weight:700;opacity:.8;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#e8a317;border-color:#e8a317;color:#3d0b0b}
+.panel input,.panel textarea{width:100%;min-height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:#fff;font:16px Inter,sans-serif;padding:10px 12px}
+.panel textarea{min-height:70px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qrow{display:flex;align-items:center;gap:12px}.qrow button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:20px;cursor:pointer}.qrow output{font:700 26px Arima,sans-serif;min-width:110px;text-align:center}
+.nav2{display:flex;gap:10px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+.nav2 .back{background:none;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.kerr{color:#ffb3a1;font-size:14px;font-weight:600;min-height:20px;margin:4px 0 0}
+.stages{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.stages li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);opacity:.45;transition:opacity .3s,background .3s;font-weight:600;font-size:15px}
+.stages li i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.5);flex:none;display:grid;place-items:center;font-style:normal;font-size:13px}
+.stages li.now{opacity:1;background:rgba(242,181,58,.18)}.stages li.now i{border-color:#f2b53a;border-top-color:transparent;animation:spin .8s linear infinite}
+.stages li.done{opacity:.85}.stages li.done i{background:#7cbf1e;border-color:#7cbf1e}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 6px}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2b53a,#ff7a3d);transition:width .4s}
+.sum{background:rgba(0,0,0,.25);border-radius:16px;padding:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;max-height:200px;overflow:auto;margin-bottom:6px}
+.kit .note{font-size:12px;opacity:.65;margin:8px 0 0}
+.skipb{background:none;border:0;color:#fff;opacity:.7;text-decoration:underline;cursor:pointer;font:600 13px Inter,sans-serif;padding:8px 0;min-height:44px}
+/* movie intro */
+.intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#120404;transition:opacity .9s;cursor:pointer}
+.intro.gone{pointer-events:none}
+.intro.gone{opacity:0}
+.ikolam{display:block;margin:0 auto 18px}.ikolam .kd{fill:#f6ebd2;opacity:0;animation:dotin .3s forwards}.ikolam .kl{fill:none;stroke:#f6ebd2;stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.4s .6s ease-in-out forwards}
+@keyframes dotin{to{opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}
+.intro p{margin:0;text-align:center;font:400 clamp(16px,2vw,20px) Inter,sans-serif;letter-spacing:.4em;color:#d9c9b8;opacity:0;animation:fadeup 1.2s .3s forwards}
+.intro h1{font:700 clamp(44px,7vw,96px)/1 Arima,serif;color:#f6ebd2;margin:14px 0 0;opacity:0;animation:fadeup 1.4s 1s forwards;text-align:center}
+.intro h1 em{color:#e8a317;font-style:normal}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#000;z-index:4;transition:height 1.2s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.bars::before{top:0}.bars::after{bottom:0}
+.bars.on::before,.bars.on::after{height:9vh}
+/* panda and props */
+#scene .panda{transform:translateY(260px);transition:transform 1s cubic-bezier(.2,1.3,.4,1)}
+#scene.up .panda{transform:none}
+#scene .bob{animation:bob2 3s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(5px)}}
+#scene .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#scene .arm{transform-box:fill-box;transform-origin:50% 8%;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+#scene .armL{transform:rotate(18deg)}#scene .armR{transform:rotate(-18deg)}
+#scene .head{transform-box:fill-box;transform-origin:50% 90%;transition:transform .5s}
+#scene .prop{opacity:0;transition:opacity .35s}
+#scene .lampflame path{transform-box:fill-box;transform-origin:50% 100%;animation:flick .3s ease-in-out infinite alternate}
+#scene .flame{opacity:0;transform-box:fill-box;transform-origin:50% 100%}
+#scene .frost{opacity:0;transition:opacity .6s}
+#scene .spat{opacity:0;transition:opacity .3s}#scene.st-fry .spat,#scene.st-tawa .spat{opacity:1}
+#scene .steam path{opacity:0}
+/* poses */
+#scene.pose-wave .armR{animation:wave 1.2s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-120deg)}}
+#scene.pose-think .armR{transform:rotate(-140deg)}#scene.pose-think .head{transform:rotate(-8deg)}
+#scene.pose-point .armR{transform:rotate(-100deg)}
+#scene.pose-knead .armL{animation:kL .55s ease-in-out infinite}#scene.pose-knead .armR{animation:kR .55s ease-in-out infinite}
+@keyframes kL{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(-34deg) translateY(8px)}}
+@keyframes kR{0%,100%{transform:rotate(24deg) translateY(8px)}50%{transform:rotate(34deg)}}
+#scene.pose-roll .armL{animation:rL 1s ease-in-out infinite}#scene.pose-roll .armR{animation:rR 1s ease-in-out infinite}
+@keyframes rL{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(-40deg)}}
+@keyframes rR{0%,100%{transform:rotate(40deg)}50%{transform:rotate(20deg)}}
+#scene.pose-stir .armL{transform:rotate(-28deg)}#scene.pose-stir .armR{animation:sR .7s linear infinite}
+@keyframes sR{0%{transform:rotate(20deg)}25%{transform:rotate(30deg) translateX(6px)}50%{transform:rotate(38deg)}75%{transform:rotate(30deg) translateX(-6px)}100%{transform:rotate(20deg)}}
+#scene.pose-fold .armL{animation:fL .9s ease-in-out infinite}#scene.pose-fold .armR{animation:fR .9s ease-in-out infinite}
+@keyframes fL{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-46deg)}}
+@keyframes fR{0%,100%{transform:rotate(30deg)}50%{transform:rotate(46deg)}}
+#scene.pose-fry .armL{transform:rotate(14deg)}#scene.pose-fry .armR{animation:fry .8s ease-in-out infinite}#scene.pose-fry .head{transform:rotate(7deg)}
+@keyframes fry{0%,100%{transform:rotate(-62deg)}50%{transform:rotate(-74deg)}}
+#scene.pose-freeze .armL{transform:rotate(-62deg)}#scene.pose-freeze .armR{transform:rotate(62deg)}#scene.pose-freeze .bob{animation:shiver .12s linear infinite}
+@keyframes shiver{0%,100%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+#scene.pose-pack .armL{transform:rotate(-38deg)}#scene.pose-pack .armR{transform:rotate(38deg)}
+#scene.pose-ready .armL{animation:yay .6s ease-in-out infinite alternate;transform:rotate(150deg)}#scene.pose-ready .armR{animation:yayR .6s ease-in-out infinite alternate;transform:rotate(-150deg)}#scene.pose-ready .bob{animation:hop .6s ease-in-out infinite alternate}
+@keyframes yay{to{transform:rotate(165deg)}}@keyframes yayR{to{transform:rotate(-165deg)}}@keyframes hop{to{transform:translateY(-14px)}}
+/* stage props */
+#scene.st-knead .p-dough,#scene.st-roll .p-pin,#scene.st-stir .p-bowl,#scene.st-pack .p-box,#scene.st-ready .p-plate{opacity:1}
+#scene.st-fold.fam-samosa .p-fold-sam,#scene.st-fold.fam-paratha .p-fold-par,#scene.st-fold.fam-tikki .p-fold-tik,#scene.st-fold.fam-bhaji .p-fold-bha,#scene.st-fold.fam-custom .p-fold-tik{opacity:1}
+#scene.st-fry .p-kadhai,#scene.st-tawa .p-tawa{opacity:1}
+#scene.st-fry .flame,#scene.st-tawa .flame{opacity:1;animation:flick .25s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.25)}}
+#scene.st-fry .steam path,#scene.st-tawa .steam path,#scene.st-ready .steam path{animation:steam 2s ease-out infinite}
+#scene .steam path:nth-child(2){animation-delay:.6s!important}#scene .steam path:nth-child(3){animation-delay:1.2s!important}
+@keyframes steam{0%{opacity:0;transform:translateY(0)}30%{opacity:.7}100%{opacity:0;transform:translateY(-50px)}}
+#scene.st-freeze .frost{opacity:1}
+#scene.st-knead .p-dough ellipse{animation:squish .55s ease-in-out infinite}
+@keyframes squish{50%{transform:scaleX(1.12) scaleY(.85)}}
+#scene .p-dough ellipse,#scene .p-plate image{transform-box:fill-box;transform-origin:50% 100%}
+#scene.st-roll .pin{animation:pin 1s ease-in-out infinite}
+@keyframes pin{0%,100%{transform:translateX(-20px)}50%{transform:translateX(20px)}}
+#scene.st-stir .spoon{transform-box:fill-box;transform-origin:50% 0;animation:spoon .7s linear infinite}
+@keyframes spoon{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+#scene.st-fry .bub{animation:bub .6s ease-in infinite}
+#scene.st-fry .bub:nth-child(2n){animation-delay:.3s}
+@keyframes bub{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+#scene.st-pack .lid{transform-box:fill-box;transform-origin:0 100%;animation:lid 1.6s ease-in-out forwards}
+@keyframes lid{0%{transform:rotate(-110deg)}60%,100%{transform:rotate(0)}}
+#scene.st-ready .p-plate image{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.2) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#scene .confetti{opacity:0}#scene.st-ready .confetti{opacity:1}
+#scene.st-ready .confetti rect{animation:conf 1.6s ease-out infinite}
+@keyframes conf{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(220px) rotate(260deg);opacity:0}}
+@media(max-width:900px){.kin{grid-template-columns:1fr}.panel{min-height:0}.bubble{left:54%;top:4%;max-width:44%;padding:8px 10px;font-size:12.5px;border-radius:14px}.bubble::after{bottom:14px}}
+@media (prefers-reduced-motion:reduce){#scene .panda{transition:none}}
+</style>
+<section class="kit bars" id="kitchen" aria-label="Order from Raju Anna">
+  <div class="intro" id="intro" aria-hidden="true"><div style="text-align:center"><svg class="ikolam" id="ikolam" viewBox="-20 -20 280 280" width="230" height="230"></svg><p>POONA AGROCART PRESENTS</p><h1>A <em>Kitchen</em> Story</h1></div></div>
+  <div class="kin">
+    <div class="scenebox">
+      <svg id="scene" viewBox="0 -30 800 590" role="img" aria-label="Raju Anna, the Poona Agrocart cook, in a South Indian kitchen">
+        <defs>
+          <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b36a"/><stop offset="1" stop-color="#b9772f"/></linearGradient>
+          <radialGradient id="glow" cx="22%" cy="28%" r="45%"><stop offset="0" stop-color="#fff1c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c4" stop-opacity="0"/></radialGradient>
+          <linearGradient id="teak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3f1d"/><stop offset="1" stop-color="#4a2410"/></linearGradient>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d27a"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#8a5f1c"/></linearGradient>
+          <radialGradient id="flm" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ff9a2e"/><stop offset="1" stop-color="#e2401c" stop-opacity=".2"/></radialGradient>
+          <pattern id="athangudi" width="56" height="56" patternUnits="userSpaceOnUse">
+            <rect width="56" height="56" fill="#8e1b1b"/><rect x="3" y="3" width="50" height="50" fill="#e8a317"/>
+            <path d="M28 6 L50 28 L28 50 L6 28Z" fill="#1f5c4a"/><circle cx="28" cy="28" r="10" fill="#f6ebd2"/><circle cx="28" cy="28" r="5" fill="#8e1b1b"/>
+            <circle cx="3" cy="3" r="6" fill="#2b4a7a"/><circle cx="53" cy="3" r="6" fill="#2b4a7a"/><circle cx="3" cy="53" r="6" fill="#2b4a7a"/><circle cx="53" cy="53" r="6" fill="#2b4a7a"/>
+          </pattern>
+          <pattern id="zari" width="24" height="14" patternUnits="userSpaceOnUse"><rect width="24" height="14" fill="#8e1b1b"/><path d="M0 14 L6 4 L12 14 L18 4 L24 14" fill="#c9973a"/><circle cx="6" cy="2" r="1.6" fill="#f4d27a"/><circle cx="18" cy="2" r="1.6" fill="#f4d27a"/></pattern>
+        </defs>
+        <!-- lime-plaster wall with Chettinad arch niche -->
+        <rect y="-30" width="800" height="430" fill="url(#lime)"/><rect y="-30" width="800" height="430" fill="url(#glow)"/>
+        <path d="M300 160 V40 Q400 -40 500 40 V160Z" fill="#7a3f1d" opacity=".55"/><path d="M312 160 V46 Q400 -24 488 46 V160Z" fill="#f3d9a4" opacity=".35"/>
+        <g opacity=".8"><path d="M330 160 h140 v-8 h-140z" fill="#8a4a20"/><path d="M350 152 L358 128 L442 128 L450 152Z" fill="#c9973a"/><path d="M358 128 L365 106 L435 106 L442 128Z" fill="#d9a84a"/><path d="M365 106 L372 86 L428 86 L435 106Z" fill="#c9973a"/><path d="M372 86 L378 68 L422 68 L428 86Z" fill="#d9a84a"/><path d="M374 68 Q400 40 426 68Z" fill="#c9973a"/><path d="M398 46 l2 -10 l2 10z" fill="#f4d27a"/><g fill="#7a3f1d" opacity=".5"><rect x="372" y="134" width="6" height="12" rx="3"/><rect x="397" y="134" width="6" height="12" rx="3"/><rect x="422" y="134" width="6" height="12" rx="3"/><rect x="384" y="112" width="5" height="10" rx="2.5"/><rect x="411" y="112" width="5" height="10" rx="2.5"/></g></g><path d="M300 160 V40 Q400 -40 500 40 V160" fill="none" stroke="#5a2a10" stroke-width="4"/>
+        <!-- thoranam: mango leaves and marigolds -->
+        <path d="M0 -18 Q400 22 800 -18" fill="none" stroke="#6b3a1e" stroke-width="3"/>
+        <g fill="#3f7d2c"><path d="M40 -12 q6 30 0 44 q-6 -14 0 -44z"/><path d="M110 -2 q6 30 0 44 q-6 -14 0 -44z"/><path d="M180 6 q6 30 0 44 q-6 -14 0 -44z"/><path d="M250 10 q6 30 0 44 q-6 -14 0 -44z"/><path d="M320 13 q6 30 0 44 q-6 -14 0 -44z"/><path d="M480 13 q6 30 0 44 q-6 -14 0 -44z"/><path d="M550 10 q6 30 0 44 q-6 -14 0 -44z"/><path d="M620 6 q6 30 0 44 q-6 -14 0 -44z"/><path d="M690 -2 q6 30 0 44 q-6 -14 0 -44z"/><path d="M760 -12 q6 30 0 44 q-6 -14 0 -44z"/></g>
+        <g fill="#f08a12"><circle cx="75" cy="-4" r="9"/><circle cx="145" cy="5" r="9"/><circle cx="215" cy="10" r="9"/><circle cx="285" cy="14" r="9"/><circle cx="400" cy="16" r="10"/><circle cx="515" cy="14" r="9"/><circle cx="585" cy="10" r="9"/><circle cx="655" cy="5" r="9"/><circle cx="725" cy="-4" r="9"/></g>
+        <g fill="#ffc23a"><circle cx="75" cy="-4" r="4"/><circle cx="145" cy="5" r="4"/><circle cx="215" cy="10" r="4"/><circle cx="285" cy="14" r="4"/><circle cx="400" cy="16" r="4"/><circle cx="515" cy="14" r="4"/><circle cx="585" cy="10" r="4"/><circle cx="655" cy="5" r="4"/><circle cx="725" cy="-4" r="4"/></g>
+        <!-- shelves with brass vessels -->
+        <rect x="30" y="150" width="200" height="12" rx="3" fill="url(#teak)"/><rect x="570" y="150" width="200" height="12" rx="3" fill="url(#teak)"/>
+        <g><path d="M50 150 q0 -40 30 -44 q30 4 30 44z" fill="url(#brass)"/><rect x="72" y="100" width="16" height="8" rx="3" fill="#8a5f1c"/>
+          <path d="M126 150 q-4 -30 24 -32 q28 2 24 32z" fill="url(#brass)"/><ellipse cx="150" cy="118" rx="22" ry="5" fill="#f4d27a"/>
+          <rect x="190" y="112" width="28" height="38" rx="6" fill="#2f6b2f"/><rect x="188" y="106" width="32" height="10" rx="3" fill="#1f4a22"/></g>
+        <g><path d="M590 150 q-6 -36 30 -38 q36 2 30 38z" fill="url(#brass)"/><path d="M606 112 q14 -16 28 0" fill="none" stroke="#8a5f1c" stroke-width="4"/>
+          <rect x="666" y="108" width="30" height="42" rx="8" fill="#e8a317"/><rect x="664" y="102" width="34" height="10" rx="3" fill="#8e1b1b"/>
+          <rect x="710" y="118" width="40" height="32" rx="6" fill="#f6ebd2"/><path d="M712 128h36" stroke="#8e1b1b" stroke-width="3"/></g>
+        <!-- kuthuvilakku brass lamp -->
+        <g><ellipse cx="110" cy="390" rx="34" ry="8" fill="#8a5f1c"/><rect x="104" y="250" width="12" height="140" fill="url(#brass)"/><path d="M78 254 q32 18 64 0 l-6 -8 q-26 12 -52 0z" fill="url(#brass)"/><path d="M104 226 q6 -20 12 0 l0 22 h-12z" fill="url(#brass)"/>
+          <g class="lampflame"><path d="M82 244 q4 -18 8 0z" fill="url(#flm)"/><path d="M106 214 q4 -20 8 0z" fill="url(#flm)"/><path d="M130 244 q4 -18 8 0z" fill="url(#flm)"/></g></g>
+        <!-- the cook: Raju Anna -->
+        <g class="panda"><g class="bob">
+          <path d="M226 290 Q330 236 434 290 L440 460 L220 460Z" fill="#fbf8f0" stroke="#3b2a1d" stroke-width="3"/>
+          <path d="M268 300 Q330 284 392 300 L398 460 L262 460Z" fill="#8e1b1b"/>
+          <path d="M262 300 Q330 282 398 300" fill="none" stroke="#c9973a" stroke-width="6"/>
+          <rect x="262" y="440" width="136" height="14" fill="url(#zari)"/>
+          <circle cx="330" cy="360" r="26" fill="#f6ebd2" stroke="#c9973a" stroke-width="3"/><path d="M317 370l13-22 13 22z" fill="#2f6b2f"/><path d="M321 368l9-14 9 14z" fill="#7cbf1e"/>
+          <path d="M240 292 Q262 330 254 420 L234 420 Q232 340 226 300Z" fill="#f6ebd2"/><path d="M243 300 Q262 334 256 420" fill="none" stroke="#8e1b1b" stroke-width="4"/><path d="M236 302 Q254 336 247 420" fill="none" stroke="#c9973a" stroke-width="2"/>
+          <rect x="314" y="236" width="32" height="34" rx="10" fill="#8d5a3b"/>
+          <g class="head">
+            <ellipse cx="258" cy="180" rx="12" ry="16" fill="#8d5a3b"/><ellipse cx="402" cy="180" rx="12" ry="16" fill="#8d5a3b"/>
+            <ellipse cx="330" cy="172" rx="72" ry="78" fill="#9a6440"/>
+            <path d="M258 158 Q252 96 300 90 Q330 70 362 88 Q410 96 402 158 Q396 124 372 116 Q340 108 312 118 Q276 120 258 158Z" fill="#1d1612"/>
+            <g fill="#1d1612"><circle cx="276" cy="110" r="16"/><circle cx="300" cy="94" r="18"/><circle cx="330" cy="86" r="19"/><circle cx="360" cy="92" r="18"/><circle cx="384" cy="108" r="16"/></g>
+            <path d="M286 148 q14 -9 28 0" fill="none" stroke="#1d1612" stroke-width="6" stroke-linecap="round"/><path d="M346 148 q14 -9 28 0" fill="none" stroke="#1d1612" stroke-width="6" stroke-linecap="round"/>
+            <g class="eyes"><ellipse cx="300" cy="166" rx="10" ry="11" fill="#fff"/><ellipse cx="360" cy="166" rx="10" ry="11" fill="#fff"/><circle cx="302" cy="168" r="6" fill="#2a1a10"/><circle cx="358" cy="168" r="6" fill="#2a1a10"/><circle cx="304" cy="165" r="2" fill="#fff"/><circle cx="360" cy="165" r="2" fill="#fff"/></g>
+            <path d="M330 172 q-6 18 0 24 q6 2 8 -2" fill="none" stroke="#6b3f24" stroke-width="3" stroke-linecap="round"/>
+            <path d="M290 212 Q310 196 330 206 Q350 196 370 212 Q356 214 344 210 Q336 208 330 214 Q324 208 316 210 Q304 214 290 212Z" fill="#1d1612"/>
+            <path d="M312 222 Q330 236 348 222" fill="#7a2a1a" stroke="#5a1a10" stroke-width="2"/>
+            <ellipse cx="282" cy="200" rx="11" ry="6" fill="#c46a5a" opacity=".45"/><ellipse cx="378" cy="200" rx="11" ry="6" fill="#c46a5a" opacity=".45"/>
+          </g>
+          <g class="arm armL"><rect x="214" y="252" width="42" height="44" rx="16" fill="#fbf8f0" stroke="#3b2a1d" stroke-width="2"/><rect x="220" y="286" width="30" height="70" rx="15" fill="#9a6440"/><circle cx="235" cy="356" r="19" fill="#8d5a3b"/></g>
+          <g class="arm armR"><rect x="404" y="252" width="42" height="44" rx="16" fill="#fbf8f0" stroke="#3b2a1d" stroke-width="2"/><rect x="410" y="286" width="30" height="70" rx="15" fill="#9a6440"/><circle cx="425" cy="356" r="19" fill="#8d5a3b"/><g class="spat"><rect x="421" y="368" width="8" height="84" rx="4" fill="#5a331b"/><rect x="411" y="448" width="28" height="16" rx="4" fill="url(#brass)"/></g></g>
+        </g></g>
+        <!-- counter: granite top, Athangudi tile front -->
+        <rect x="0" y="400" width="800" height="16" fill="#2b2522"/><rect x="0" y="414" width="800" height="5" fill="#c9973a"/>
+        <rect x="0" y="419" width="800" height="141" fill="url(#athangudi)"/>
+        <rect x="0" y="419" width="800" height="141" fill="rgba(0,0,0,.12)"/>
+        <!-- stove (traditional iron stand) -->
+        <rect x="520" y="392" width="170" height="12" rx="6" fill="#1d1a18"/>
+        <g class="flame"><path d="M565 394 q8 -26 16 0z" fill="url(#flm)"/><path d="M590 394 q9 -34 18 0z" fill="url(#flm)"/><path d="M617 394 q8 -26 16 0z" fill="url(#flm)"/></g>
+        <g class="prop p-kadhai"><path d="M540 360 Q600 420 660 360Z" fill="#2e2a27"/><path d="M532 356 q-14 -4 -10 8 M668 356 q14 -4 10 8" stroke="#2e2a27" stroke-width="6" fill="none"/><ellipse cx="600" cy="360" rx="62" ry="12" fill="#c98a2e"/><g fill="#ffe08a"><circle class="bub" cx="580" cy="358" r="4"/><circle class="bub" cx="604" cy="362" r="3"/><circle class="bub" cx="624" cy="357" r="4"/><circle class="bub" cx="592" cy="356" r="3"/></g><path d="M600 352 l-14 8 l16 4 l12 -10z" fill="#e2a23c"/></g>
+        <g class="prop p-tawa"><ellipse cx="600" cy="384" rx="70" ry="12" fill="#2b2b2b"/><ellipse cx="600" cy="380" rx="46" ry="8" fill="#e2b46a"/><path d="M670 384h50" stroke="#2b2b2b" stroke-width="8" stroke-linecap="round"/></g>
+        <g class="steam" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-linecap="round"><path d="M584 340 q-8 -14 0 -28 q8 -14 0 -28"/><path d="M604 336 q-8 -14 0 -28 q8 -14 0 -28"/><path d="M624 340 q-8 -14 0 -28 q8 -14 0 -28"/></g>
+        <!-- counter props -->
+        <g class="prop p-dough"><ellipse cx="330" cy="398" rx="46" ry="20" fill="#f3dfae" stroke="#d4b77a" stroke-width="2"/></g>
+        <g class="prop p-pin"><ellipse cx="330" cy="398" rx="78" ry="12" fill="#f3dfae" stroke="#d4b77a" stroke-width="2"/><g class="pin"><rect x="262" y="378" width="136" height="16" rx="8" fill="#a0602c"/><rect x="244" y="382" width="22" height="8" rx="4" fill="#5a331b"/><rect x="394" y="382" width="22" height="8" rx="4" fill="#5a331b"/></g></g>
+        <g class="prop p-bowl"><path d="M276 372 Q330 430 384 372Z" fill="url(#brass)" stroke="#8a5f1c" stroke-width="2"/><ellipse cx="330" cy="372" rx="54" ry="10" fill="#e2b13c"/><circle cx="314" cy="370" r="4" fill="#4f8a2a"/><circle cx="340" cy="373" r="4" fill="#4f8a2a"/><circle cx="352" cy="368" r="3" fill="#4f8a2a"/><circle cx="326" cy="368" r="2.5" fill="#c9401f"/><g class="spoon"><rect x="344" y="320" width="8" height="58" rx="4" fill="#c9973a"/></g></g>
+        <g class="prop p-fold-sam"><path d="M270 400 L298 352 L326 400Z" fill="#f0d39a" stroke="#c99b55" stroke-width="2"/><path d="M336 400 L364 352 L392 400Z" fill="#e9b45c" stroke="#c99b55" stroke-width="2"/></g>
+        <g class="prop p-fold-par"><ellipse cx="330" cy="396" rx="60" ry="14" fill="#f0d39a" stroke="#c99b55" stroke-width="2"/><path d="M330 396 m-44 0 a44 10 0 1 0 88 0 a34 8 0 1 0 -68 0 a24 6 0 1 0 48 0 a12 3 0 1 0 -24 0" fill="none" stroke="#c99b55" stroke-width="2"/></g>
+        <g class="prop p-fold-tik"><ellipse cx="290" cy="394" rx="30" ry="10" fill="#e2a65a" stroke="#b5762c" stroke-width="2"/><ellipse cx="370" cy="394" rx="30" ry="10" fill="#e2a65a" stroke="#b5762c" stroke-width="2"/><ellipse cx="330" cy="382" rx="30" ry="10" fill="#f0c27a" stroke="#b5762c" stroke-width="2"/></g>
+        <g class="prop p-fold-bha"><circle cx="300" cy="388" r="16" fill="#d58a2e"/><circle cx="330" cy="384" r="18" fill="#e09a3a"/><circle cx="362" cy="390" r="15" fill="#c97a26"/><path d="M290 384q10-8 20 0M322 380q10-8 20 0" stroke="#f6e3b0" stroke-width="3" fill="none"/></g>
+        <g class="prop p-box"><rect x="270" y="340" width="120" height="62" rx="6" fill="#c9965a" stroke="#8a5a2b" stroke-width="2"/><rect x="270" y="388" width="120" height="10" fill="url(#zari)"/><rect x="306" y="352" width="48" height="30" rx="5" fill="#f6ebd2"/><path d="M318 376l12-18 12 18z" fill="#2f6b2f"/><rect class="lid" x="270" y="330" width="120" height="12" rx="4" fill="#b8844a" stroke="#8a5a2b" stroke-width="2"/></g>
+        <!-- banana leaf serving -->
+        <g class="prop p-plate"><path d="M200 404 Q330 360 470 398 Q340 424 200 404Z" fill="#3f8a2c"/><path d="M210 402 Q330 392 462 398" stroke="#9fd06a" stroke-width="3" fill="none"/><path d="M250 400 l16 -12 M300 396 l18 -14 M350 396 l18 -14 M400 397 l16 -12" stroke="#2f6b22" stroke-width="2"/><image id="readyImg" x="215" y="250" width="230" height="160" preserveAspectRatio="xMidYMax meet" href="img/punjabi.webp"/></g>
+        <!-- freezer frost -->
+        <g class="frost"><rect y="-30" width="800" height="590" fill="rgba(150,210,255,.32)"/><g fill="#e8f7ff" opacity=".9"><circle cx="80" cy="120" r="4"/><circle cx="160" cy="240" r="3"/><circle cx="700" cy="160" r="4"/><circle cx="620" cy="300" r="3"/><circle cx="460" cy="90" r="3"/><circle cx="220" cy="60" r="3"/><circle cx="740" cy="420" r="4"/><circle cx="60" cy="380" r="3"/></g><g stroke="#e8f7ff" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M120 300v24M108 312h24M111 303l18 18M129 303l-18 18"/><path d="M680 230v24M668 242h24M671 233l18 18M689 233l-18 18"/><path d="M500 180v18M491 189h18"/></g><rect x="40" y="440" width="190" height="58" rx="14" fill="rgba(10,40,70,.8)"/><text x="135" y="478" text-anchor="middle" font-family="Arima,sans-serif" font-weight="700" font-size="30" fill="#bfe8ff">-18°C</text></g>
+        <g class="confetti"><rect x="120" y="20" width="10" height="16" fill="#e8a317"/><rect x="220" y="0" width="8" height="14" fill="#2f6b2f"/><rect x="420" y="10" width="10" height="16" fill="#8e1b1b"/><rect x="520" y="-10" width="8" height="14" fill="#f6ebd2"/><rect x="640" y="16" width="10" height="16" fill="#f08a12"/><rect x="720" y="-6" width="8" height="14" fill="#2f6b2f"/><rect x="60" y="-4" width="8" height="14" fill="#f6ebd2"/><rect x="330" y="4" width="10" height="14" fill="#c9973a"/></g>
+      </svg>
+      <div class="bubble hide" id="bubble" aria-live="polite"></div>
+    </div>
+    <div class="panel" id="kpanel"></div>
+  </div>
+</section>
 
 <style>
 .hero{--hb:#b8541c;--ha:#ffcf5a;position:relative;min-height:max(100svh,720px);background:var(--hb);color:#fff;overflow:hidden;transition:background-color .7s ease;padding:96px max(4vw,16px) 132px;display:flex;align-items:center;touch-action:pan-y;outline:none}
@@ -129,6 +347,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
       <div class="ctas"><button class="btn solid" type="button" id="look">Break it open</button><a class="btn line" href="#sample">Get a free sample</a></div>
     </div>
     <div class="stagef" id="stagef">
+      <svg class="kmed" id="kmed" viewBox="-30 -30 300 300" aria-hidden="true"></svg>
       <div class="fl fl1 b"><img alt="" id="f1"></div><div class="fl fl2 c"><img alt="" id="f2"></div>
       <div class="plate" id="plate">
         <img class="inside" id="imgIn" alt="">
@@ -158,7 +377,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <style>
 .menu{background:#f7f1e6;color:#1b1714}
 :root[data-theme=dark] .menu{background:#1a1512;color:#f3eee8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .menu{background:#1a1512;color:#f3eee8}}
+
 .menuhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .menuhead h2{font:400 clamp(64px,10vw,150px)/.82 Anton,sans-serif;margin:0;letter-spacing:-.01em}
 .mtabs{display:flex;gap:8px;flex-wrap:wrap}.mtabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:600 14px Inter,sans-serif;cursor:pointer;opacity:.7}
@@ -404,19 +623,151 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </div>
 <div class="legal">© <span id="yr"></span> Poonaagrocart LLP.</div>
 </footer>
+<style>
+/* one fixed light scheme: the silk palette reads the same in light and dark mode */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light!important}
+/* South Indian theme
+   VOICE: warm, festive, home-kitchen pride
+   IDEA: a Kanjeevaram silk: cream kasavu body, maroon and turmeric fields, gold zari temple borders; kolam drawn at the threshold
+   PICTURE: Raju Anna's Chettinad kitchen; kolam medallions behind the food; food served on banana leaf
+   COLOUR and TYPE: panchavarna (laterite red, turmeric, leaf green, black, lime white) + zari gold; Arima (Malayalam-rooted Latin) + Hind Madurai (Tamil type family)
+   LAYOUT: unchanged sections, separated by woven temple borders */
+:root{--maroon:#7d1717;--maroon2:#5a0f0f;--turmeric:#e8a317;--zari:#c9973a;--zari2:#f4d27a;--cream:#f6ebd2;--leaf:#2f6b2f;--ink2:#2a1a12;
+  --gold:#e8a317;--bg:#f6ebd2;--ink:#2a1a12;--mute:#6b4a33;--card:#fffaf0;--line:#e2cfa6;--leaf2:#efe0bd;
+  --kolam-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23f6ebd2' stroke-opacity='.09' stroke-width='2'%3E%3Ccircle cx='40' cy='40' r='13'/%3E%3Cpath d='M40 0 Q46 34 80 40 Q46 46 40 80 Q34 46 0 40 Q34 34 40 0Z'/%3E%3C/g%3E%3Cg fill='%23f6ebd2' fill-opacity='.12'%3E%3Ccircle cx='40' cy='40' r='2.5'/%3E%3Ccircle cx='0' cy='0' r='2.5'/%3E%3Ccircle cx='80' cy='0' r='2.5'/%3E%3Ccircle cx='0' cy='80' r='2.5'/%3E%3Ccircle cx='80' cy='80' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --kolam-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%237d1717' stroke-opacity='.08' stroke-width='2'%3E%3Ccircle cx='40' cy='40' r='13'/%3E%3Cpath d='M40 0 Q46 34 80 40 Q46 46 40 80 Q34 46 0 40 Q34 34 40 0Z'/%3E%3C/g%3E%3Cg fill='%237d1717' fill-opacity='.12'%3E%3Ccircle cx='40' cy='40' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  --temple:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='20'%3E%3Crect width='36' height='20' fill='%237d1717'/%3E%3Crect y='0' width='36' height='3' fill='%23c9973a'/%3E%3Cpath d='M0 20 L6 12 L9 12 L12 7 L15 7 L18 3 L21 7 L24 7 L27 12 L30 12 L36 20Z' fill='%23c9973a'/%3E%3Ccircle cx='18' cy='14' r='2' fill='%237d1717'/%3E%3Crect y='18' width='36' height='2' fill='%23f4d27a'/%3E%3C/svg%3E")}
+body{font-family:"Hind Madurai",Inter,system-ui,sans-serif;background:var(--bg)}
+h2,.copy h1,.mcard h3,.panel h2{font-family:Arima,"DM Serif Display",serif!important;font-weight:700!important;letter-spacing:-.01em}
+h3{font-family:Arima,sans-serif!important;font-weight:700!important}
+.punch,.bigword,.menuhead h2,.mcard .w,.story .big,.story .bigsub,.ctile b,.facts3 b,.count,.mix h3,.big{font-family:Arima,sans-serif!important;font-weight:700!important;letter-spacing:0!important}
+.btn.gold{background:var(--turmeric)!important;color:#3d0b0b!important}
+.zari{height:20px;background:var(--temple) repeat-x;background-size:auto 20px;position:relative;z-index:2}
+.zari.flip{transform:scaleY(-1)}
+/* nav: maroon silk with a zari edge */
+.nav,.nav.solid{background:var(--maroon2)!important;backdrop-filter:none!important}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:var(--temple) repeat-x;background-size:auto 12px}
+.links a{color:var(--cream)}.links a.on{background:var(--turmeric)!important;color:#3d0b0b!important}
+.links a:hover{background:rgba(244,210,122,.15)!important}
+.drawer{background:var(--maroon2)!important;background-image:var(--kolam-bg)!important}
+.drawer nav a{font-family:Arima,sans-serif!important;font-weight:700!important;border-bottom-color:rgba(201,151,58,.35)!important}
+.drawer nav a small,.drawer nav a.on{color:var(--zari2)!important}
+.kit{padding-top:110px!important}
+/* product slider */
+.hero{padding-top:120px!important}
+.hero::before{background:var(--kolam-bg),radial-gradient(circle at 52% 46%,rgba(255,240,200,.25),transparent 55%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.35),transparent 60%)!important}
+.bigword{-webkit-text-stroke:2px rgba(246,235,210,.24)!important}
+.kmed{position:absolute;inset:-8%;width:116%;height:116%;opacity:.38;animation:turn 60s linear infinite;pointer-events:none}
+.kmed .kl{fill:none;stroke:#f6ebd2;stroke-width:2.2}.kmed .kd{fill:#f6ebd2}
+@keyframes turn{to{transform:rotate(360deg)}}
+.mix{background:rgba(30,6,6,.28)!important;border:2px solid rgba(244,210,122,.55)!important}
+.thumbs button[aria-current=true]{border-color:var(--zari2)!important}
+/* menu */
+.menu{background:var(--cream)!important;background-image:var(--kolam-dark)!important;color:var(--ink2)!important}
+.mtabs button[aria-pressed=true]{background:var(--maroon)!important;border-color:var(--maroon)!important;color:var(--cream)!important}
+.mcard{border:3px solid var(--zari);box-shadow:inset 0 -14px 0 -2px rgba(0,0,0,.0)}
+.mcard::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--temple) repeat-x;background-size:auto 14px;transform:scaleY(-1)}
+.mcard .row{margin-bottom:12px}
+.mcard img{margin-top:62px!important}
+/* story */
+.story{background:var(--maroon2)!important;background-image:var(--kolam-bg)!important}
+.story .kick,.story .big{color:var(--turmeric)!important}
+.facts3 div{border-color:rgba(201,151,58,.5)!important}
+.collage .badge{border:3px solid var(--zari)}
+/* custom */
+.custom{background:var(--turmeric)!important}
+.ctile{background:#fff6dd!important;border-color:var(--maroon)!important}.ctile.any{background:var(--maroon)!important}
+.custom .btn.dark{background:var(--maroon)!important}
+/* clients */
+.clients{background:var(--cream)!important;background-image:var(--kolam-dark)!important}
+.client{border:2px solid var(--zari)!important;background:#fffaf0!important;color:var(--maroon)!important;font-family:Arima,serif!important;font-weight:700!important}
+/* light sections */
+.serve,.form-band{background:#efe0bd!important}
+.seg{border-top-color:var(--maroon)!important}
+.how{background:#2a1a12!important;background-image:var(--kolam-bg)!important}
+.steps li::before{background:var(--turmeric)!important;color:#3d0b0b!important}
+.chain{border-left-color:var(--zari)!important}.chain li::before{border-color:var(--maroon)!important}
+.ticks li::before{border-color:var(--maroon)!important}
+footer{background:#3d0b0b!important;background-image:var(--kolam-bg)!important}
+.out{border-color:var(--zari)!important}
+input,select,textarea{border-color:var(--line)}
+
+/* fixed colours for light sections, whatever the phone's mode */
+.serve,.form-band,.q,.oem,#faq,.clients,.menu{color:#2a1a12!important}
+.serve h2,.form-band h2,.q h2,.oem h2,#faq h2,.clients h2{color:#7d1717!important}
+.serve .lede,.form-band .lede,.q .lede,.oem .lede,#faq .lede,.clients .lede,.q p,#faq details p,.seg p{color:#6b4a33!important}
+.form-band label.f,.form-band .lb,label.f{color:#5a0f0f!important}
+input,select,textarea{background:#fffaf0!important;color:#2a1a12!important;border:2px solid #d9bf8a!important}
+input::placeholder,textarea::placeholder{color:#a08766!important}
+.chips span,.out{background:#fffaf0!important;color:#2a1a12!important}
+.seg{background:#fffaf0!important;color:#2a1a12!important}.seg h3{color:#7d1717!important}
+details summary{color:#5a0f0f!important}
+.chain b{color:#5a0f0f}.chain span{color:#6b4a33!important}
+.ticks li{border-bottom-color:#e2cfa6!important}
+.panel input,.panel textarea{background:rgba(255,250,240,.95)!important;color:#2a1a12!important}
+/* temple elements */
+.band h2::after,.menuhead h2::after{content:"";display:block;width:132px;height:18px;margin-top:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 18'%3E%3Cpath d='M0 9h44M88 9h44' stroke='%23c9973a' stroke-width='2'/%3E%3Cg fill='%23c9973a'%3E%3Cpath d='M66 1c4 4 4 10 0 16c-4-6-4-12 0-16z'/%3E%3Cpath d='M66 17c-6-1-12-5-14-11c6 0 11 4 14 11z'/%3E%3Cpath d='M66 17c6-1 12-5 14-11c-6 0-11 4-14 11z'/%3E%3Ccircle cx='48' cy='9' r='2.5'/%3E%3Ccircle cx='84' cy='9' r='2.5'/%3E%3C/g%3E%3C/svg%3E") no-repeat left center/contain}
+.clients h2::after{margin-left:auto;margin-right:auto}
+.menuhead h2::after{width:180px;height:24px}
+.mcard{border-radius:170px 170px 28px 28px!important;padding-top:34px!important}
+.mcard{container-type:inline-size}
+.mcard .w{top:44px!important;left:0!important;right:0!important;text-align:center;font-size:min(calc(58cqw / (var(--n) * .6)),70px)!important;opacity:.28!important;line-height:1!important;letter-spacing:.02em!important;white-space:nowrap}
+.ctile{border-radius:90px 90px 22px 22px!important;padding-top:28px!important}
+.steps li{border-radius:80px 80px 18px 18px!important;padding-top:26px!important}
+.bells{position:fixed;top:0;left:0;right:0;height:0;z-index:19;pointer-events:none}
+.bell{position:absolute;top:var(--navh,78px);width:26px;transform-origin:50% 0;animation:swing 3.2s ease-in-out infinite}
+.bell.l{left:18px}.bell.r{right:18px;animation-delay:-1.6s}
+@keyframes swing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+@media(max-width:700px){.bell{width:18px}}
+.gopuram-band{background:#5a0f0f;line-height:0;position:relative}
+.gopuram-band svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.bell{animation:none}}
+</style>
+<script>
+// Kolam: loops round a grid of dots, joined by curved lattice lines (pulli kolam style)
+window.kolamSVG=function(n,s,cls){
+  let dots="",d="";const r=s*0.3,h=s*0.5;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=i*s,y=j*s;dots+=`<circle class="${cls}d" cx="${x}" cy="${y}" r="${s*0.07}"/>`;d+=`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`}
+  for(let i=0;i<n-1;i++)for(let j=0;j<n-1;j++){const cx=(i+.5)*s,cy=(j+.5)*s,q=h*0.18;d+=`M${cx} ${cy-h}Q${cx+q} ${cy-q} ${cx+h} ${cy}Q${cx+q} ${cy+q} ${cx} ${cy+h}Q${cx-q} ${cy+q} ${cx-h} ${cy}Q${cx-q} ${cy-q} ${cx} ${cy-h}`}
+  return `<path class="${cls}l" d="${d}"/>${dots}`;
+};
+window.addEventListener("DOMContentLoaded",()=>{});
+{const km=document.getElementById("kmed");if(km)km.innerHTML=window.kolamSVG(7,40,"k");
+ document.querySelectorAll("body > section").forEach((s,n)=>{if(n>0){const z=document.createElement("div");z.className="zari";z.setAttribute("aria-hidden","true");s.before(z)}});
+ const f=document.querySelector("footer");if(f){const z=document.createElement("div");z.className="zari";f.before(z)}
+
+ window.gopuramSVG=function(){
+  const tower=(x,w,h,tiers)=>{let s="",y=200,tw=w;const th=h/tiers;
+   s+=`<rect x="${x-w/2-8}" y="${y-14}" width="${w+16}" height="14" fill="#3d0b0b"/>`;
+   for(let t=0;t<tiers;t++){const top=tw*0.82;s+=`<path d="M${x-tw/2} ${y-14} L${x-top/2} ${y-14-th} L${x+top/2} ${y-14-th} L${x+tw/2} ${y-14}Z" fill="#c9973a"/><path d="M${x-top/2} ${y-14-th} h${top}" stroke="#f4d27a" stroke-width="3"/>`;
+    for(let k=1;k<4;k++)s+=`<rect x="${x-tw/2+k*tw/4-3}" y="${y-14-th*0.7}" width="6" height="${th*0.45}" rx="3" fill="#7d1717" opacity=".55"/>`;
+    y-=th;tw=top}
+   const cw=tw*1.1;s+=`<path d="M${x-cw/2} ${y-14} Q${x} ${y-14-cw*0.7} ${x+cw/2} ${y-14}Z" fill="#c9973a"/>`;
+   for(let k=-1;k<=1;k++)s+=`<path d="M${x+k*cw*0.28} ${y-14-cw*0.42} l-3 0 l3 -14 l3 14z" fill="#f4d27a"/>`;
+   return s};
+  return `<svg viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="210" fill="#5a0f0f"/>`+
+   tower(120,120,70,3)+tower(330,170,120,5)+tower(600,240,170,7)+tower(870,170,120,5)+tower(1080,120,70,3)+
+   `<rect y="196" width="1200" height="14" fill="#c9973a"/></svg>`};
+ const bellSVG=`<svg viewBox="0 0 26 64"><path d="M13 0v22" stroke="#c9973a" stroke-width="2"/><circle cx="13" cy="24" r="3" fill="#c9973a"/><path d="M5 50 Q4 30 13 27 Q22 30 21 50Z" fill="#c9973a" stroke="#8a5f1c"/><rect x="3" y="48" width="20" height="5" rx="2.5" fill="#8a5f1c"/><circle cx="13" cy="57" r="3.5" fill="#8a5f1c"/></svg>`;
+ const bl=document.createElement("div");bl.className="bells";bl.setAttribute("aria-hidden","true");bl.innerHTML=`<div class="bell l">${bellSVG}</div><div class="bell r">${bellSVG}</div>`;document.body.appendChild(bl);
+ const nv=document.getElementById("nav");const setH=()=>bl.style.setProperty("--navh",(nv.offsetHeight+10)+"px");setH();addEventListener("resize",setH);
+ const ft=document.querySelector("footer");if(ft){const g=document.createElement("div");g.className="gopuram-band";g.innerHTML=window.gopuramSVG();const z=ft.previousElementSibling;(z&&z.classList.contains("zari")?z:ft).before(g)}
+}
+</script>
+
 <script>
 {
 const CONFIG={whatsapp:"918500129974",phone:"WhatsApp: +91 85001 29974",email:""}; // add the business WhatsApp (digits only, with 91), phone and email
 const P=[
- {id:"punjabi",n:"Punjabi Samosa",c:"Samosas",k:"Frozen samosa",w:"SAMOSA",bg:"#b8541c",ac:"#ffd166",img:"punjabi",inn:"punjabi_in",fl:"punjabi_in",p:"Crisp outside. Spiced inside.",d:"Classic potato and pea filling in a flaky, crisp shell. Fry straight from frozen.",ing:["Potato","Green peas","Whole spices"],i:"spiced potato and green peas"},
- {id:"mini",n:"Mini Samosa",c:"Samosas",k:"Frozen samosa",w:"MINI",bg:"#c98516",ac:"#fff1b8",img:"mini",inn:"punjabi_in",fl:"punjabi_in",p:"Bite-size. Party-ready.",d:"The same potato and pea masala, made small for events, canteens and platters.",ing:["Potato","Peas","Bite-size"],i:"potato and pea masala"},
- {id:"cocktail",n:"Cocktail Samosa",c:"Samosas",k:"Frozen samosa",w:"COCKTAIL",bg:"#9c2f22",ac:"#ffb3a1",img:"cocktail",inn:"punjabi_in",fl:"punjabi_in",p:"Thin shell. Big crunch.",d:"Small, crisp and quick to fry. Made for buffets and starters.",ing:["Thin pastry","Potato","Peas"],i:"potato and pea filling"},
- {id:"malabar",n:"Malabar Paratha",c:"Parathas",k:"Frozen paratha",w:"MALABAR",bg:"#7a4a24",ac:"#ffd9a0",img:"malabar",inn:"malabar",zoom:1,fl:"stuffed",p:"Soft layers that pull apart.",d:"Flaky layered paratha. Tawa-ready in about two minutes.",ing:["Layered","Tawa-ready","Soft"],i:"thin flaky layers"},
- {id:"lachcha",n:"Lachcha Paratha",c:"Parathas",k:"Frozen paratha",w:"LACHCHA",bg:"#5e3a22",ac:"#f5c98a",img:"lachcha",inn:"lachcha",zoom:1,fl:"malabar",p:"Coiled. Ringed. Crisp.",d:"Crisp, ringed layers for North Indian menus.",ing:["Ringed layers","Crisp","Wheat"],i:"coiled, ringed layers"},
- {id:"methi",n:"Methi Paratha",c:"Parathas",k:"Frozen paratha",w:"METHI",bg:"#3e6a2c",ac:"#d8f0a0",img:"methi",inn:"methi",zoom:1,fl:"stuffed",p:"Fenugreek in every layer.",d:"Wheat paratha with fenugreek leaves. A breakfast favourite.",ing:["Fenugreek","Wheat","Spices"],i:"wheat layers with fenugreek"},
- {id:"stuffed",n:"Stuffed Paratha",c:"Parathas",k:"Frozen paratha",w:"ALOO",bg:"#a0661c",ac:"#ffe0a3",img:"stuffed_hq",inn:"stuffed",fl:"stuffed",p:"Filled edge to edge.",d:"Aloo and other fillings between two thin wheat layers, made to your spec.",ing:["Aloo filling","Wheat","Custom"],i:"spiced aloo filling"},
- {id:"tikki",n:"Aloo Tikki",c:"Snacks",k:"Frozen snack",w:"TIKKI",bg:"#6e3518",ac:"#ffc58a",img:"tikki2",inn:"tikki",fl:"tikki",p:"Golden crust. Soft centre.",d:"Spiced potato patties for chaat, burgers and snack plates.",ing:["Potato","Peas","Spices"],i:"soft spiced potato"},
- {id:"bhaji",n:"Onion Bhaji",c:"Snacks",k:"Frozen snack",w:"BHAJI",bg:"#a8441a",ac:"#ffd08a",img:"bhaji2",inn:"bhaji",zoom:1,fl:"bhaji",p:"Crunchy onion, every bite.",d:"Crisp onion fritters, ready to fry from frozen.",ing:["Onion","Batter","Green chilli"],i:"sliced onion in crunchy batter"}
+ {id:"punjabi",n:"Punjabi Samosa",c:"Samosas",k:"Frozen samosa",w:"SAMOSA",bg:"#8e1b1b",ac:"#f4d27a",img:"punjabi",inn:"punjabi_in",fl:"punjabi_in",p:"Crisp outside. Spiced inside.",d:"Classic potato and pea filling in a flaky, crisp shell. Fry straight from frozen.",ing:["Potato","Green peas","Whole spices"],i:"spiced potato and green peas"},
+ {id:"mini",n:"Mini Samosa",c:"Samosas",k:"Frozen samosa",w:"MINI",bg:"#b9770e",ac:"#fff1c4",img:"mini",inn:"punjabi_in",fl:"punjabi_in",p:"Bite-size. Party-ready.",d:"The same potato and pea masala, made small for events, canteens and platters.",ing:["Potato","Peas","Bite-size"],i:"potato and pea masala"},
+ {id:"cocktail",n:"Cocktail Samosa",c:"Samosas",k:"Frozen samosa",w:"COCKTAIL",bg:"#a33a1f",ac:"#ffd9a0",img:"cocktail",inn:"punjabi_in",fl:"punjabi_in",p:"Thin shell. Big crunch.",d:"Small, crisp and quick to fry. Made for buffets and starters.",ing:["Thin pastry","Potato","Peas"],i:"potato and pea filling"},
+ {id:"malabar",n:"Malabar Paratha",c:"Parathas",k:"Frozen paratha",w:"MALABAR",bg:"#6b3a1e",ac:"#f4d27a",img:"malabar",inn:"malabar",zoom:1,fl:"stuffed",p:"Soft layers that pull apart.",d:"Flaky layered paratha. Tawa-ready in about two minutes.",ing:["Layered","Tawa-ready","Soft"],i:"thin flaky layers"},
+ {id:"lachcha",n:"Lachcha Paratha",c:"Parathas",k:"Frozen paratha",w:"LACHCHA",bg:"#3f2a1c",ac:"#e8a317",img:"lachcha",inn:"lachcha",zoom:1,fl:"malabar",p:"Coiled. Ringed. Crisp.",d:"Crisp, ringed layers for North Indian menus.",ing:["Ringed layers","Crisp","Wheat"],i:"coiled, ringed layers"},
+ {id:"methi",n:"Methi Paratha",c:"Parathas",k:"Frozen paratha",w:"METHI",bg:"#2f5d2a",ac:"#f4d27a",img:"methi",inn:"methi",zoom:1,fl:"stuffed",p:"Fenugreek in every layer.",d:"Wheat paratha with fenugreek leaves. A breakfast favourite.",ing:["Fenugreek","Wheat","Spices"],i:"wheat layers with fenugreek"},
+ {id:"stuffed",n:"Stuffed Paratha",c:"Parathas",k:"Frozen paratha",w:"ALOO",bg:"#9c5b12",ac:"#fff1c4",img:"stuffed_hq",inn:"stuffed",fl:"stuffed",p:"Filled edge to edge.",d:"Aloo and other fillings between two thin wheat layers, made to your spec.",ing:["Aloo filling","Wheat","Custom"],i:"spiced aloo filling"},
+ {id:"tikki",n:"Aloo Tikki",c:"Snacks",k:"Frozen snack",w:"TIKKI",bg:"#7a2e14",ac:"#f4d27a",img:"tikki2",inn:"tikki",fl:"tikki",p:"Golden crust. Soft centre.",d:"Spiced potato patties for chaat, burgers and snack plates.",ing:["Potato","Peas","Spices"],i:"soft spiced potato"},
+ {id:"bhaji",n:"Onion Bhaji",c:"Snacks",k:"Frozen snack",w:"BHAJI",bg:"#1f4a3a",ac:"#e8a317",img:"bhaji2",inn:"bhaji",zoom:1,fl:"bhaji",p:"Crunchy onion, every bite.",d:"Crisp onion fritters, ready to fry from frozen.",ing:["Onion","Batter","Green chilli"],i:"sliced onion in crunchy batter"}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
@@ -460,7 +811,7 @@ $("look").addEventListener("click",()=>setOpen(!open));
 stagef.addEventListener("click",()=>{if(Date.now()-lastSwipe>400)setOpen(!open)});
 $("prev").addEventListener("click",()=>go(cur-1));$("next").addEventListener("click",()=>go(cur+1));
 thumbs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});
-document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;const r=hero.getBoundingClientRect();if(r.bottom<100)return;
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea,select"))return;const r=hero.getBoundingClientRect();if(r.bottom<100||r.top>innerHeight*.5)return;
   if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1)});
 // drag / swipe across the hero changes product
 let sx=null,sy=0,lastSwipe=0;
@@ -486,7 +837,7 @@ let cat="All";
 $("mtabs").innerHTML=["All","Samosas","Parathas","Snacks"].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
 $("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;for(const x of $("mtabs").children)x.setAttribute("aria-pressed",x===b);drawMenu();$("track").scrollTo({left:0})});
 function drawMenu(){
-  $("track").innerHTML=P.map((p,i)=>({p,i})).filter(o=>cat==="All"||o.p.c===cat).map(({p,i})=>`<article class="mcard" style="background:${p.bg}"><span class="w" aria-hidden="true">${esc(p.w)}</span><img src="${src(p.img)}" alt="${esc(p.n)}, representative photo" loading="lazy"><span class="k">${esc(p.k.toUpperCase())}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="row"><button type="button" class="see" data-see="${i}">Look inside</button><button type="button" class="addc" data-add="${p.id}" aria-pressed="${sel.has(p.id)}">${sel.has(p.id)?"Added":"Add +"}</button></div></article>`).join("");
+  $("track").innerHTML=P.map((p,i)=>({p,i})).filter(o=>cat==="All"||o.p.c===cat).map(({p,i})=>`<article class="mcard" style="background:${p.bg}"><span class="w" aria-hidden="true" style="--n:${p.w.length}">${esc(p.w)}</span><img src="${src(p.img)}" alt="${esc(p.n)}, representative photo" loading="lazy"><span class="k">${esc(p.k.toUpperCase())}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p><div class="row"><button type="button" class="see" data-see="${i}">Look inside</button><button type="button" class="addc" data-add="${p.id}" aria-pressed="${sel.has(p.id)}">${sel.has(p.id)?"Added":"Add +"}</button></div></article>`).join("");
 }
 $("track").addEventListener("click",e=>{
   const s=e.target.closest("[data-see]");if(s){go(+s.dataset.see);hero.scrollIntoView();setTimeout(()=>setOpen(true),reduce?0:700);return}
@@ -523,6 +874,135 @@ const secs=[...document.querySelectorAll("section[id]")];const navLinks=[...docu
 const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const id=en.target.id;navLinks.forEach(a=>a.classList.toggle("on",a.dataset.s===id))}})},{rootMargin:"-45% 0px -50% 0px"});
 secs.forEach(s=>spy.observe(s));
 fill(0);
+}
+</script>
+<script>
+{
+const EMAIL="info@poonaagrocart.com",WA="918500129974";
+const K=[
+ {id:"punjabi",n:"Punjabi Samosa",f:"samosa",img:"punjabi"},
+ {id:"mini",n:"Mini Samosa",f:"samosa",img:"mini"},
+ {id:"cocktail",n:"Cocktail Samosa",f:"samosa",img:"cocktail"},
+ {id:"malabar",n:"Malabar Paratha",f:"paratha",img:"malabar"},
+ {id:"lachcha",n:"Lachcha Paratha",f:"paratha",img:"lachcha"},
+ {id:"methi",n:"Methi Paratha",f:"paratha",img:"methi"},
+ {id:"stuffed",n:"Stuffed Paratha",f:"paratha",img:"stuffed_hq",stuffed:1},
+ {id:"tikki",n:"Aloo Tikki",f:"tikki",img:"tikki2"},
+ {id:"bhaji",n:"Onion Bhaji",f:"bhaji",img:"bhaji2"},
+ {id:"custom",n:"Something custom",f:"custom",img:"punjabi"}
+];
+const OPT={
+ samosa:[["Filling",["Classic aloo-matar","Paneer","Cheese corn","Mixed veg","Onion"]],["Pastry",["Regular","Thin and crisp"]]],
+ paratha:[["Dough",["Maida","Whole wheat","Multigrain"]],["Layers",["Soft","Extra flaky"]]],
+ stuffed:[["Stuffing",["Aloo","Paneer","Gobi","Mooli","Onion","Mixed veg"]],["Dough",["Whole wheat","Maida","Multigrain"]]],
+ tikki:[["Mix",["Classic aloo","Aloo-peas","Veg","Paneer"]],["Coating",["Plain","Crumb-coated"]]],
+ bhaji:[["Type",["Onion","Mixed veg","Palak"]],["Style",["Round","Crispy strands"]]],
+ custom:[["Category",["Sabudana snacks","Indian sweets","Regional snacks","My own recipe"]]]
+};
+const COMMON=[["Spice level",["Mild","Medium","Hot"]],["Size",["Mini","Regular","Large"]],["Pack",["Bulk carton","Retail pouch","Your brand"]]];
+const STAGES={
+ samosa:[["knead","knead","Kneading the dough"],["stir","stir","Cooking the {filling} filling"],["fold","fold","Filling and folding each samosa"],["fry","fry","Par-frying till golden"],["freeze","freeze","Blast freezing at -18°C"],["pack","pack","Packing into {pack}"]],
+ paratha:[["knead","knead","Kneading the {dough} dough"],["roll","roll","Rolling it paper-thin"],["fold","fold","{foldtxt}"],["tawa","fry","Half-cooking on the tawa"],["freeze","freeze","Blast freezing at -18°C"],["pack","pack","Packing into {pack}"]],
+ tikki:[["stir","stir","Mashing potatoes with spices"],["fold","fold","Shaping each tikki"],["fry","fry","Searing till golden"],["freeze","freeze","Blast freezing at -18°C"],["pack","pack","Packing into {pack}"]],
+ bhaji:[["stir","stir","Mixing {type} with batter"],["fold","fold","Shaping the bhajis"],["fry","fry","Frying till crunchy"],["freeze","freeze","Blast freezing at -18°C"],["pack","pack","Packing into {pack}"]],
+ custom:[["stir","stir","Testing your recipe"],["knead","knead","Making a trial batch"],["fry","fry","Cooking it through"],["freeze","freeze","Blast freezing at -18°C"],["pack","pack","Packing your sample"]]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scene=$("scene"),bubble=$("bubble"),panel=$("kpanel"),kit=$("kitchen");
+const O={prod:null,mode:null,choice:{},qty:100,name:"",biz:"",phone:"",city:"",note:""};
+let timers=[];
+const later=(fn,ms)=>{const t=setTimeout(fn,reduce?Math.min(ms,60):ms);timers.push(t);return t};
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+function setScene(pose,stage){scene.className.baseVal=["up",pose?"pose-"+pose:"",stage?"st-"+stage:"",O.prod?"fam-"+O.prod.f:""].join(" ").trim()}
+function say(html){bubble.classList.add("hide");later(()=>{bubble.innerHTML=html;bubble.classList.remove("hide")},180)}
+function fillTpl(t){const c=O.choice;return t.replace("{filling}",(c.Filling||"aloo-matar").toLowerCase()).replace("{dough}",(c.Dough||"").toLowerCase()).replace("{pack}",(c.Pack||"bulk cartons").toLowerCase()).replace("{type}",(c.Type||"onion").toLowerCase()).replace("{foldtxt}",O.prod.stuffed?"Stuffing with "+(c.Stuffing||"aloo").toLowerCase():"Folding and coiling the layers").replace(/\s+/g," ")}
+
+// step 1: choose product
+function stepProduct(){
+  clearT();O.prod=null;setScene("wave");
+  say("Namaskaram! I'm <b>Raju Anna</b>, head cook at Poona Agrocart. What shall I make for your kitchen today?");
+  panel.innerHTML=`<p class="step">STEP 1 OF 4</p><h2>What do you want?</h2><div class="pgrid">${K.map(p=>p.id==="custom"?`<button type="button" class="cust" data-p="${p.id}"><span class="ic">+</span>${esc(p.n)}</button>`:`<button type="button" data-p="${p.id}"><img src="img/t_${p.img}.webp" alt="">${esc(p.n)}</button>`).join("")}</div>`;
+}
+// step 2: classic or custom
+function stepMode(){
+  setScene("think");
+  const custom=O.prod.f==="custom";
+  say(custom?"Ooh, something special! Tell me what you have in mind.":`Great choice! Our <b>classic ${esc(O.prod.n.toLowerCase())}</b>, or shall we make it your way?`);
+  if(custom){O.mode="custom";return stepOptions()}
+  panel.innerHTML=`<p class="step">STEP 2 OF 4</p><h2>${esc(O.prod.n)}</h2><div class="choice"><button type="button" data-m="classic"><b>Our classic recipe</b><span>The recipe our kitchens already love. Just pick spice, size and pack.</span></button><button type="button" data-m="custom"><b>Make it my way</b><span>Choose the filling, dough and style. We'll run a trial batch for you.</span></button></div><div class="nav2"><button class="btn back" type="button" data-back="1">Back</button></div>`;
+}
+// step 3: options
+function stepOptions(){
+  setScene("point");
+  const fam=O.prod.stuffed?"stuffed":O.prod.f;
+  const groups=(O.mode==="custom"?OPT[fam]:[]).concat(COMMON);
+  groups.forEach(([k,v])=>{if(!O.choice[k])O.choice[k]=k==="Spice level"?"Medium":k==="Size"?"Regular":v[0]});
+  say(O.mode==="custom"?"Tell me how you like it. I'll write it all down.":"Lovely. Just a few quick choices.");
+  panel.innerHTML=`<p class="step">STEP 3 OF 4</p><h2>${O.mode==="custom"?"Your recipe":"Classic, your way"}</h2>${groups.map(([k,v])=>`<div class="fld"><div class="lb">${esc(k)}</div><div class="chips" data-k="${esc(k)}">${v.map(x=>`<button type="button" aria-pressed="${O.choice[k]===x}">${esc(x)}</button>`).join("")}</div></div>`).join("")}${O.prod.f==="custom"?`<div class="fld"><div class="lb">Describe it</div><textarea id="kdesc" placeholder="e.g. sabudana vada, 40 g each, for a Navratri menu">${esc(O.note)}</textarea></div>`:""}<div class="nav2"><button class="btn back" type="button" data-back="2">Back</button><button class="btn gold" type="button" id="toDetails">Next</button></div>`;
+}
+// step 4: quantity and contact
+function stepDetails(){
+  const d=$("kdesc");if(d)O.note=d.value.trim();
+  setScene("idle");
+  say("How much do you need each month, and who should our team call?");
+  panel.innerHTML=`<p class="step">STEP 4 OF 4</p><h2>Quantity and contact</h2><div class="fld"><div class="lb">Monthly need</div><div class="qrow"><button type="button" id="kqm" aria-label="Less">−</button><output id="kqv"></output><button type="button" id="kqp" aria-label="More">+</button></div></div><div class="two"><div class="fld"><div class="lb">Your name</div><input id="kn" autocomplete="name" value="${esc(O.name)}"></div><div class="fld"><div class="lb">Business</div><input id="kb" autocomplete="organization" value="${esc(O.biz)}"></div></div><div class="two"><div class="fld"><div class="lb">Phone or WhatsApp</div><input id="kp" type="tel" autocomplete="tel" value="${esc(O.phone)}"></div><div class="fld"><div class="lb">City</div><input id="kc" value="${esc(O.city)}" placeholder="e.g. Pune"></div></div><p class="kerr" id="kerr"></p><div class="nav2"><button class="btn back" type="button" data-back="3">Back</button><button class="btn gold" type="button" id="cook">Start cooking!</button></div>`;
+  showQty();
+}
+function showQty(){const q=$("kqv");if(q)q.textContent=O.qty>=1000?(O.qty/1000)+" tonnes":O.qty+" kg"}
+// cooking
+function stepCook(){
+  O.name=$("kn").value.trim();O.biz=$("kb").value.trim();O.phone=$("kp").value.trim();O.city=$("kc").value.trim();
+  if(!O.name||!O.biz||!O.phone){$("kerr").textContent="Please add your name, business and phone so our team can reach you.";return}
+  const st=STAGES[O.prod.f];
+  panel.innerHTML=`<p class="step">COOKING</p><h2>Raju Anna is cooking</h2><ul class="stages">${st.map(s=>`<li><i></i>${esc(fillTpl(s[2]))}</li>`).join("")}</ul><div class="bar"><span id="kbar"></span></div><button class="skipb" type="button" id="kskip">Skip to the result</button>`;
+  const lis=[...panel.querySelectorAll(".stages li")],dur=1900;
+  st.forEach((s,i)=>later(()=>{
+    lis.forEach((li,j)=>{li.classList.toggle("now",j===i);li.classList.toggle("done",j<i);li.querySelector("i").textContent=j<i?"✓":""});
+    setScene(s[1],s[0]);say(fillTpl(s[2])+(s[0]==="freeze"?". Brrr, so cold!":"…"));$("kbar").style.width=((i+1)/st.length*100)+"%";
+  },i*dur));
+  later(stepReady,st.length*dur);
+}
+function summary(){
+  const c=O.choice,lines=[`Product: ${O.prod.n}`,`Recipe: ${O.mode==="custom"?"Custom":"Classic"}`];
+  Object.entries(c).forEach(([k,v])=>lines.push(`${k}: ${v}`));
+  if(O.note)lines.push(`Details: ${O.note}`);
+  lines.push(`Monthly need: ${O.qty>=1000?(O.qty/1000)+" tonnes":O.qty+" kg"}`,"",`Name: ${O.name}`,`Business: ${O.biz}`,`Phone: ${O.phone}`,`City: ${O.city||"-"}`);
+  return lines.join("\n");
+}
+function stepReady(){
+  clearT();
+  $("readyImg").setAttribute("href","img/"+O.prod.img+".webp");
+  setScene("ready","ready");
+  say(`Your <b>${esc(O.prod.n.toLowerCase())}</b> is ready! I've written up your order for the Poona Agrocart team.`);
+  const body=summary(),subj=`Requirement: ${O.prod.n} - ${O.biz}`;
+  const mail=`mailto:${EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent("Hello Poona Agrocart team,\n\nPlease send me a quote and a sample box for:\n\n"+body+"\n\nThank you.")}`;
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent("Requirement for Poona Agrocart\n\n"+body)}`;
+  panel.innerHTML=`<p class="step">READY</p><h2>Product ready!</h2><div class="sum" id="ksum"></div><div class="nav2" style="margin-top:8px"><a class="btn gold" href="${mail}">Email my requirement</a><a class="btn" style="background:#25d366;color:#08240f" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp</a></div><div class="nav2" style="padding-top:10px"><button class="btn back" type="button" id="kcopy">Copy</button><button class="btn back" type="button" id="again">Cook something else</button></div><p class="note" id="knote">Email goes to ${EMAIL}. WhatsApp goes to our sales team. Nothing is sent until you press send in your own app.</p>`;
+  $("ksum").textContent=body;
+}
+// events
+panel.addEventListener("click",e=>{
+  const p=e.target.closest("[data-p]");if(p){O.prod=K.find(x=>x.id===p.dataset.p);O.choice={};O.note="";return stepMode()}
+  const m=e.target.closest("[data-m]");if(m){O.mode=m.dataset.m;O.choice={};return stepOptions()}
+  const b=e.target.closest("[data-back]");if(b){const n=+b.dataset.back;if(n===1)return stepProduct();if(n===2)return O.prod.f==="custom"?stepProduct():stepMode();if(n===3)return stepOptions()}
+  const c=e.target.closest(".chips button");if(c){const g=c.parentElement;for(const x of g.children)x.setAttribute("aria-pressed",x===c);O.choice[g.dataset.k]=c.textContent;return}
+  if(e.target.id==="toDetails")return stepDetails();
+  if(e.target.id==="kqm"){O.qty=Math.max(25,O.qty-(O.qty>500?250:25));return showQty()}
+  if(e.target.id==="kqp"){O.qty=Math.min(10000,O.qty+(O.qty>=500?250:25));return showQty()}
+  if(e.target.id==="cook")return stepCook();
+  if(e.target.id==="kskip")return stepReady();
+  if(e.target.id==="again")return stepProduct();
+  if(e.target.id==="kcopy"){navigator.clipboard.writeText($("ksum").textContent).then(()=>{$("knote").textContent="Copied."},()=>{$("knote").textContent="Copy didn't work here. Select the text and copy it."})}
+});
+// kolam drawn at the threshold, then the cook steps in
+const ik=$("ikolam");if(ik){ik.innerHTML=window.kolamSVG(5,50,"k");const pth=ik.querySelector(".kl");if(pth)pth.style.setProperty("--len",Math.ceil(pth.getTotalLength()));ik.querySelectorAll(".kd").forEach((d,i)=>d.style.animationDelay=(i*0.012)+"s")}
+// movie intro, then the chef pops up
+let begun=false;function start(){if(begun)return;begun=true;const it=$("intro");it.classList.add("gone");kit.classList.remove("on");stepProduct();setTimeout(()=>it.remove(),1000)}
+let played=false;try{played=sessionStorage.getItem("pacIntro")==="1"}catch(err){}
+if(reduce||played){$("intro").remove();setScene("wave");stepProduct()}
+else{kit.classList.add("on");scene.className.baseVal="";try{sessionStorage.setItem("pacIntro","1")}catch(err){}setTimeout(start,4300);$("intro").addEventListener("click",start)}
 }
 </script>
 </body>
